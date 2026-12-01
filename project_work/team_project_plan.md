@@ -94,3 +94,103 @@ The Polymarket observations are at or before noon; the provider IV is calculated
 - Agree on the exact split dates after the coverage audit, before model tuning.
 - Agree on the portfolio strategy, budget, entry rule, target moneyness and expiration rule before reviewing results.
 - Decide whether to seek additional 2026 contract data and verify 2022 data, or accept the narrower coverage described above.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Shloks comments - 
+## What I would tighten
+
+### 1. The 2026 portfolio is the biggest unresolved issue
+
+The primary forecast uses the provider’s 30-day at-the-money IV series, and that series reaches the 2026 election. That is good.
+
+But the current 2026 individual option data ends October 23 and has no bid/ask quotes. The 2022 and 2024 option files use a different end-of-day source. So the team may be able to conduct a 2026 IV forecast test, but not yet a comparable 2026 portfolio valuation test against observed midpoint prices.
+
+That means Step 6 needs a clear decision gate:
+
+> If comparable 2026 contract prices cannot be obtained, report the 2026 IV forecast test and present the portfolio exercise as an illustration. Do not claim a validated 2026 improvement in option-price forecasts.
+
+The existing 2026 trade prices may still support a narrower exploratory check, but they are not equivalent to the earlier bid/ask midpoints.
+
+### 2. The selected option files may not follow a fixed contract long enough
+
+The team plan correctly says to hold contract IDs fixed. However, the contract-input notes (SPY Options Data/black_scholes_contract_inputs_notes.md) say the 2022/2024 contract-input extract retains contracts with 25–35 days to expiration and filters by delta.
+
+A contract selected with 30 days remaining will eventually leave that filtered dataset as time passes or its delta changes. That does not mean it stopped trading; it means the extract stopped including it.
+
+Before promising a value series through Election Day, the team should select a contract once at entry, then retrieve that same contract from a less restrictive source for all subsequent evaluation dates.
+
+### 3. Don’t assume the provider’s daily IV was available at the close
+
+The plan says to predict after the current day’s IV is available, which is the right idea. But the provider file does not give a verified publication time. The clean way to describe the design is:
+
+> Make the forecast after the provider’s end-of-day IV becomes available, using the earlier noon Polymarket observation; predict the next trading day’s end-of-day IV.
+
+We should avoid saying the forecast was made at exactly 4:00 p.m. or could have been traded at that price unless the source timing supports it.
+
+The statement that noon and close Polymarket prices were similar should be included only if the team has documented how it checked that, across which dates, and for which outcomes.
+
+### 4. Be careful when constructing “next trading day”
+
+The plan says to check consecutive trading dates. I would make that a firm rule.
+
+For example, if Monday’s IV is missing, the model should not silently call Tuesday “the next trading day” after Friday. Construct targets using an SPY trading calendar, then leave a target missing when the required next-day observation is missing or unusable.
+
+Likewise, calculate SPY returns using the full daily market series before selecting election windows. The plan already says this, and it is important.
+
+### 5. Decide which comparison is primary
+
+The plan proposes persistence plus six models: Ridge, Lasso, and boosted trees, each with and without Polymarket. That is a good comparison table, but it creates a risk of highlighting whichever result happens to look best.
+
+I’d specify in advance:
+
+- Primary comparison: Ridge with Polymarket versus Ridge without Polymarket.
+- Additional comparisons: Lasso and boosted trees, each with and without Polymarket.
+- Reference: IV persistence.
+- Primary metric: IV-change MAE on the final test.
+- Secondary metric: RMSE.
+
+Ridge is a reasonable primary model because the sample is limited and the election variables are related. The other models can show whether a different method or a nonlinear relationship adds anything.
+
+The final test can report all pre-specified models, provided model settings and the primary comparison are fixed using training and validation only. Do not use the final test to choose the winner and then present that same score as an untouched evaluation.
+
+### 6. Explain what the 2026 test actually demonstrates
+
+Training on 2024 and early 2026, then validating and testing later in 2026, is workable given the available data. But the final test shares an election cycle with some training data.
+
+The result would answer something like:
+
+> Can the models predict later observations within the 2026 election period?
+
+It would not be a fully independent test on an entirely unseen election. That is a limitation to state prominently, rather than a reason to abandon the project.
+
+### 7. Treat portfolio use of IV30 as a simplifying assumption
+
+The plan correctly notes that IV30 is not contract-specific. I’d go one step further and make the consequence explicit:
+
+- A single IV30 forecast applied to both a call and a put ignores differences in their individual implied volatilities.
+- The portfolio contracts age each day, while IV30 remains a constant 30-day measure.
+- If the strike moves away from the money, IV30 may become a poorer proxy for that contract.
+
+We should compare predicted portfolio values against observed contract prices where those prices exist, but explain that the comparison combines forecast error with pricing-model and proxy error. If the data support it, show a sensitivity analysis rather than attributing the entire valuation error to the ML forecast.
+
+## My recommended final structure
+
+I would make the project’s claims progressively stronger only as the data allows:
+
+1. Primary study: Test whether Polymarket improves forecasts of the provider’s daily SPY IV30 measure.
+2. Portfolio application: Show how the competing IV forecasts change theoretical values of a fixed hypothetical options portfolio.
+3. Observed-price comparison: Include only for dates and contracts with sufficiently comparable observed prices; otherwise label the portfolio results as illustrative.
+4. 2022: Keep it as a separate sensitivity or descriptive exercise unless the timestamp and comparable-data gaps are resolved.
+
+That gives the team a complete project even if the missing 2026 quotes cannot be recovered. The main result would be the fair forecasting comparison; the portfolio would show why the forecast might matter without overstating what the data can prove.
