@@ -34,3 +34,7 @@ For modeling, align each observation with SPY information available by the same 
 - Historical prices: https://docs.polymarket.com/api-reference/markets/get-prices-history.
 
 See each year’s notes in `Supporting Files` for coverage and additional caveats.
+
+## Provisional 2022 data
+
+`polymarket_2022_daily_probabilities_noon_PROVISIONAL.csv` estimates daily 2022 congressional-control prices from the [tanaerao/polymarket-midterms](https://github.com/tanaerao/polymarket-midterms) trade dataset. The source timestamps have **no documented timezone**; noon is calculated assuming UTC, so timing is unverified. The Republican sweep is an estimated residual, not a directly observed market price. The file uses individual trades, unlike the other years' API price series. See `Supporting Files/polymarket_2022_data_notes.md` and the detailed estimates before use; treat the data as provisional and verify source sharing rights.

@@ -1,0 +1,19 @@
+﻿# 2022 balance of power: provisional daily estimates
+
+Source: https://github.com/tanaerao/polymarket-midterms, which describes trade records for 2022 midterm markets scraped from PolymarketWhales. This is not an official Polymarket price-history series. Check repository and underlying data rights before redistribution; no license was apparent in the repository's root listing.
+
+## Important timestamp limitation
+
+The source CSV timestamps do not include a timezone. The source R notebook converts Unix timestamps using `as.POSIXct(..., origin="1970-01-01")` without specifying a timezone before saving the CSV. Its generating machine's timezone is not documented. **This calculation assumes the exported timestamps are UTC, but that assumption is unverified.** The noon New York cutoff and age calculations, and therefore selected records, may be wrong if the source was exported in a different timezone. Do not treat this as a validated noon series or as leakage-safe until the timezone is independently established.
+
+## Construction
+
+The compact CSV covers each calendar day August 12 through November 8, 2022. For each of three markets (D House/D Senate, D House/R Senate, and R House/D Senate), it chooses the latest source trade at or before noon New York time, assuming the source timestamps are UTC. The Yes trade price is used directly; a No trade is converted as `1 - No price`, following the source author's binary-price convention. A converted No trade is a proxy; it need not equal a contemporaneous Yes quote because of spreads and other market frictions. Trades are transaction prices, not the same price-history series as the other year files.
+
+An outcome is blank if there is no trade in the preceding 24 hours, or if trades at the most recent timestamp have different converted prices and their ordering cannot be determined. This 24-hour cutoff is a research choice, not evidence that a price is current; the market may have traded at a different price since the selected trade. The detailed CSV retains source trade times, ages, prices, and ambiguous-timestamp flags, including values excluded by the 24-hour rule. Dates and ages are based on the unverified UTC assumption. No future trade is used under that assumption, unlike linear interpolation.
+
+The source contains only three of the four joint-control markets. The Republican House/Republican Senate column is estimated as `100 - (D House/D Senate + D House/R Senate + R House/D Senate)` in percentage points. This assumes the four listed combinations are exhaustive and priced consistently; it implicitly assigns zero to any other outcome. Separate trade prices need not add to 100% or be synchronous. The residual is not an observed fourth-market price or a calibrated probability. It is blank when a required input is missing, and `residual_in_range` flags whether it lies between 0 and 100. `divided_control_pct` sums the two mixed-control prices without normalization.
+
+The compact file has 89 calendar rows: 84 nonmissing D/D, 55 D House/R Senate, 81 R House/D Senate, and 52 residual and divided-control estimates. None of the computed residuals fall outside 0–100, which does not establish their validity. Coverage includes weekends and ends at noon on election day under the assumption above. Rebuild from the project root with `python "Polymarket Data/Supporting Files/build_2022_provisional.py"` (requires pandas and requests); the script downloads the current upstream CSVs and overwrites the two output files.
+
+Comparability: 2024/2026/2028 files use a different API price-history source and different event definitions. This 2022 file is based on individual trades and an inferred residual; it should be treated as a separate sensitivity analysis until timing, data quality and outcome definitions have been checked.
