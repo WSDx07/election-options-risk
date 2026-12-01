@@ -1,0 +1,39 @@
+{
+  "event_id": "32228",
+  "event_slug": "balance-of-power-2026-midterms",
+  "retrieved_utc": "2026-12-01T18:51:08.940074+00:00",
+  "start_date": "2025-07-12",
+  "end_date": "2026-11-03",
+  "markets": {
+    "562828": {
+      "column": "dem_senate_dem_house",
+      "question": "2026 Balance of Power: D Senate, D House",
+      "yes_token_id": "34722410608062854697106861099776685947172185964394483545370684749662285977831",
+      "source_points": 680325
+    },
+    "562829": {
+      "column": "dem_senate_rep_house",
+      "question": "2026 Balance of Power: D Senate, R House",
+      "yes_token_id": "70997927349469817841862065582625658840347600365813612622959588796331622340305",
+      "source_points": 680333
+    },
+    "562830": {
+      "column": "rep_senate_dem_house",
+      "question": "2026 Balance of Power: R Senate, D House",
+      "yes_token_id": "6302359956133594764084277082169634158291609371270652093164054687145970756151",
+      "source_points": 680318
+    },
+    "562831": {
+      "column": "rep_senate_rep_house",
+      "question": "2026 Balance of Power: R Senate, R House",
+      "yes_token_id": "103704141773947678931823410030956181918562062788486034785782641603149828893320",
+      "source_points": 680290
+    },
+    "562832": {
+      "column": "other",
+      "question": "2026 Balance of Power: Other",
+      "yes_token_id": "35477631289241705233759154026285946627439635224019448868888132647783862821489",
+      "source_points": 680189
+    }
+  }
+}

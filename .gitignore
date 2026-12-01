@@ -1,0 +1,5 @@
+﻿__pycache__/
+*.py[cod]
+
+# Large raw source data and derived SPY data pending redistribution review
+*.parquet

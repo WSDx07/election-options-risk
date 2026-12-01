@@ -1,0 +1,415 @@
+{
+  "event_id": "1327625",
+  "slug": "balance-of-power-2028-election",
+  "retrieved_utc": "2026-12-01T19:02:38.185174+00:00",
+  "start": "2026-11-07",
+  "end": "2026-12-01",
+  "markets": {
+    "6762576": {
+      "column": "d_pres_d_senate_d_house",
+      "question": "Will the Democrats win the Presidency, Senate, and House in 2028?",
+      "yes_token_id": "53752681765532637774099900153297043197150367197174757692447040719751197358609",
+      "points": 35249
+    },
+    "6762577": {
+      "column": "d_pres_d_senate_r_house",
+      "question": "Will the Democrats win the Presidency and Senate, and the Republicans the House in 2028?",
+      "yes_token_id": "114759164129593509803569079496574241554450856304733706923504816886901581213254",
+      "points": 35249
+    },
+    "6762578": {
+      "column": "d_pres_r_senate_d_house",
+      "question": "Will the Democrats win the Presidency and House, and the Republicans the Senate in 2028?",
+      "yes_token_id": "38642979496901543892657784477773125164775302400811456455484857847211263577824",
+      "points": 35249
+    },
+    "6762579": {
+      "column": "d_pres_r_senate_r_house",
+      "question": "Will the Democrats win the Presidency, and the Republicans the Senate and House in 2028?",
+      "yes_token_id": "17373660754194412593959793795876634517294882060001013451679541583548715842299",
+      "points": 35249
+    },
+    "6762580": {
+      "column": "r_pres_d_senate_d_house",
+      "question": "Will the Republicans win the Presidency, and the Democrats the Senate and House in 2028?",
+      "yes_token_id": "57600659501396501199277161495673630635481472096821613718538938824210720401166",
+      "points": 35249
+    },
+    "6762581": {
+      "column": "r_pres_d_senate_r_house",
+      "question": "Will the Republicans win the Presidency and House, and the Democrats the Senate in 2028?",
+      "yes_token_id": "101503472873808292624770635278979690232467225319425561920470806912061666933245",
+      "points": 35249
+    },
+    "6762582": {
+      "column": "r_pres_r_senate_d_house",
+      "question": "Will the Republicans win the Presidency and Senate, and the Democrats the House in 2028?",
+      "yes_token_id": "84548666649449669809155949896716499139861803275310468805917058124479267400900",
+      "points": 35249
+    },
+    "6762583": {
+      "column": "r_pres_r_senate_r_house",
+      "question": "Will the Republicans win the Presidency, Senate, and House in 2028?",
+      "yes_token_id": "107989544468472657158643749872436247949598261810481603188355822439238205581045",
+      "points": 35249
+    },
+    "6762634": {
+      "column": "other",
+      "question": "2028 Balance of Power: Other",
+      "yes_token_id": "61532370425078062551550104735947632996746282052377797199948544184834871246360",
+      "points": 0
+    }
+  },
+  "excluded_placeholder_markets": [
+    {
+      "id": "6762584",
+      "question": "2028 Balance of Power: Option A",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762585",
+      "question": "2028 Balance of Power: Option B",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762586",
+      "question": "2028 Balance of Power: Option C",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762587",
+      "question": "2028 Balance of Power: Option D",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762588",
+      "question": "2028 Balance of Power: Option E",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762589",
+      "question": "2028 Balance of Power: Option F",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762590",
+      "question": "2028 Balance of Power: Option G",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762591",
+      "question": "2028 Balance of Power: Option H",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762592",
+      "question": "2028 Balance of Power: Option I",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762593",
+      "question": "2028 Balance of Power: Option J",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762594",
+      "question": "2028 Balance of Power: Option K",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762595",
+      "question": "2028 Balance of Power: Option L",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762596",
+      "question": "2028 Balance of Power: Option M",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762597",
+      "question": "2028 Balance of Power: Option N",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762598",
+      "question": "2028 Balance of Power: Option O",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762599",
+      "question": "2028 Balance of Power: Option P",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762600",
+      "question": "2028 Balance of Power: Option Q",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762601",
+      "question": "2028 Balance of Power: Option R",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762602",
+      "question": "2028 Balance of Power: Option S",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762603",
+      "question": "2028 Balance of Power: Option T",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762604",
+      "question": "2028 Balance of Power: Option U",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762605",
+      "question": "2028 Balance of Power: Option V",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762606",
+      "question": "2028 Balance of Power: Option W",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762607",
+      "question": "2028 Balance of Power: Option X",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762608",
+      "question": "2028 Balance of Power: Option Y",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762609",
+      "question": "2028 Balance of Power: Option Z",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762610",
+      "question": "2028 Balance of Power: Option AA",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762611",
+      "question": "2028 Balance of Power: Option AB",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762612",
+      "question": "2028 Balance of Power: Option AC",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762613",
+      "question": "2028 Balance of Power: Option AD",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762614",
+      "question": "2028 Balance of Power: Option AE",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762615",
+      "question": "2028 Balance of Power: Option AF",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762616",
+      "question": "2028 Balance of Power: Option AG",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762617",
+      "question": "2028 Balance of Power: Option AH",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762618",
+      "question": "2028 Balance of Power: Option AI",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762619",
+      "question": "2028 Balance of Power: Option AJ",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762620",
+      "question": "2028 Balance of Power: Option AK",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762621",
+      "question": "2028 Balance of Power: Option AL",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762622",
+      "question": "2028 Balance of Power: Option AM",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762623",
+      "question": "2028 Balance of Power: Option AN",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762624",
+      "question": "2028 Balance of Power: Option AO",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762625",
+      "question": "2028 Balance of Power: Option AP",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762626",
+      "question": "2028 Balance of Power: Option AQ",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762627",
+      "question": "2028 Balance of Power: Option AR",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762628",
+      "question": "2028 Balance of Power: Option AS",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762629",
+      "question": "2028 Balance of Power: Option AT",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762630",
+      "question": "2028 Balance of Power: Option AU",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762631",
+      "question": "2028 Balance of Power: Option AV",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762632",
+      "question": "2028 Balance of Power: Option AW",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    },
+    {
+      "id": "6762633",
+      "question": "2028 Balance of Power: Option AX",
+      "active": false,
+      "closed": false,
+      "acceptingOrders": false
+    }
+  ]
+}

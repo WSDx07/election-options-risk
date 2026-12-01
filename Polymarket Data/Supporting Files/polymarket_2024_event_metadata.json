@@ -1,0 +1,63 @@
+{
+  "event_id": "10223",
+  "event_slug": "balance-of-power-2024-election",
+  "retrieved_utc": "2026-12-01T18:57:24.806707+00:00",
+  "start_date": "2024-04-25",
+  "end_date": "2024-11-05",
+  "markets": {
+    "500630": {
+      "column": "d_pres_d_senate_d_house",
+      "question": "2024 Balance of Power: D Prez, D Senate, D House",
+      "yes_token_id": "23879627426961662812922169694268707374662971136118079896087093103802667054172",
+      "source_points": 282425
+    },
+    "500631": {
+      "column": "r_pres_r_senate_r_house",
+      "question": "2024 Balance of Power: R Prez R Senate R House",
+      "yes_token_id": "10057237541929696185971116542487795282113077727880089878027691009747516185940",
+      "source_points": 282425
+    },
+    "500632": {
+      "column": "d_pres_r_senate_d_house",
+      "question": "2024 Balance of Power: D Prez, R Senate, D House",
+      "yes_token_id": "110572048196196721190273423098212132965212115169135445849838734204111986977975",
+      "source_points": 282425
+    },
+    "500635": {
+      "column": "d_pres_d_senate_r_house",
+      "question": "2024 Balance of Power: D Prez, D Senate, R House",
+      "yes_token_id": "103931010919995781828164224161268088895809185562670781148950698492640674977981",
+      "source_points": 282425
+    },
+    "500636": {
+      "column": "r_pres_d_senate_r_house",
+      "question": "2024 Balance of Power: R Prez, D Senate, R House",
+      "yes_token_id": "46167212842991355763663772182129837537545167602810511850370601149970675289312",
+      "source_points": 282425
+    },
+    "500637": {
+      "column": "r_pres_r_senate_d_house",
+      "question": "2024 Balance of Power: R Prez, R Senate, D House",
+      "yes_token_id": "11928031020017926253137048266138060552390028298132003645967202754777540403459",
+      "source_points": 282425
+    },
+    "500638": {
+      "column": "d_pres_r_senate_r_house",
+      "question": "2024 Balance of Power: D Prez, R Senate, R House",
+      "yes_token_id": "35629444424911540854033833805581282525894865134562240313992824142991452360546",
+      "source_points": 282425
+    },
+    "500639": {
+      "column": "r_pres_d_senate_d_house",
+      "question": "2024 Balance of Power: R Prez, D Senate, D House",
+      "yes_token_id": "37592150258992412335129765372551581004040470277008521657289304318436809180960",
+      "source_points": 282425
+    },
+    "500640": {
+      "column": "other",
+      "question": "2024 Balance of Power: Other",
+      "yes_token_id": "20649254764831410038598309644877889692693012350413722948161828363570285257089",
+      "source_points": 282425
+    }
+  }
+}
