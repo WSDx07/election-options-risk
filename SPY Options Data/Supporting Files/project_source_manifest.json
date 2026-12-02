@@ -1,0 +1,54 @@
+{
+  "retrieved_utc": "2026-12-01T22:31:41.965213+00:00",
+  "calendar": "NYSE via pandas_market_calendars",
+  "portfolio_rule": {
+    "budget_usd": 10000,
+    "sessions_before_election": 20,
+    "target_dte": 30,
+    "min_dte": 25,
+    "max_dte": 35,
+    "target_strike_to_spot": 1.0,
+    "multiplier": 100,
+    "strategy": "long same-strike same-expiration call and put",
+    "expiry_rule": "closest to 30 calendar days, strictly after Election Day",
+    "tie_break": "earlier expiration, then lower strike",
+    "dividend_yield_assumption": 0.015
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/spyforecast/History-of-options-positioning/63e5598aef7c012db98cb5e4ea16c64f77220b16/data/SPY.csv",
+      "commit": "63e5598aef7c012db98cb5e4ea16c64f77220b16",
+      "raw_sha256": "8269837c05f3eedd6f5ed9f7799cded848c595efb0b15ccd8e7d5b444aea52a8",
+      "local_file": "spy_provider_iv30_history_2021_2026.csv",
+      "license": "CC BY-NC-SA 4.0",
+      "attribution": "SpyForecast, spyforecast.com",
+      "existing_overlap_rows": 642,
+      "overlap_values_match": true,
+      "local_sha256": "4c8e89c03cd81ee469e8e28198c129c7f254aeafd5fe6470334abc6cc92ba09d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anahatsingh-ui/options-dataset-hist/37f6c456fe1a4775c875673fb8ef907d5cd2fd66/spy/options_2022.parquet",
+      "commit": "37f6c456fe1a4775c875673fb8ef907d5cd2fd66",
+      "raw_sha256": "8b177841e2d76711e2c8130b751ef5ff35a719dcb0fb9784da788288a1867c33",
+      "retained_rows": 42,
+      "license": "mirror labels repository MIT; underlying market-data rights not independently established",
+      "purpose": "fixed-contract descriptive history only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anahatsingh-ui/options-dataset-hist/37f6c456fe1a4775c875673fb8ef907d5cd2fd66/spy/options_2024.parquet",
+      "commit": "37f6c456fe1a4775c875673fb8ef907d5cd2fd66",
+      "raw_sha256": "d9bf7c14b5bfb01cf03bc413773d30eee14026afc377e2daf3d0691a92a0b38d",
+      "retained_rows": 42,
+      "license": "mirror labels repository MIT; underlying market-data rights not independently established",
+      "purpose": "fixed-contract descriptive history only"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1MO&cosd=2021-01-01&coed=2026-11-13",
+      "raw_sha256": "d947875af2ad4df6c05f45e4a0a4ff326dcd6fc13c9178b44842281713887081",
+      "local_file": "treasury_dgs1mo_2021_2026.csv",
+      "local_sha256": "f1122a67347179a39e84f48e1befadd8ac2d01c785684feefe1fbce8aacadc2d",
+      "attribution": "Board of Governors of the Federal Reserve System (US), DGS1MO, retrieved from FRED",
+      "license": "FRED series tagged public domain; citation requested"
+    }
+  ]
+}

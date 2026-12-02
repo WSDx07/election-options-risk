@@ -1,0 +1,264 @@
+[
+  {
+    "title": "Election expectations and SPY options risk",
+    "subtitle": "Does Polymarket improve next-day implied-volatility forecasts?",
+    "body": [
+      "FIN 69000 - Financial Machine Learning",
+      "December 1, 2026"
+    ],
+    "seconds": 20,
+    "notes": "Introduce a forecast comparison and a portfolio valuation illustration. This is exploratory research. Confirm the complete team roster before submission.",
+    "source": "Final_Project.ipynb; team_project_plan.md"
+  },
+  {
+    "title": "The gain over persistence is only 0.25%",
+    "subtitle": "Primary Ridge comparison on 37 later observations within the 2026 cycle",
+    "table": {
+      "columns": [
+        "Forecast",
+        "MAE (vol points)"
+      ],
+      "rows": [
+        [
+          "Market-control Ridge",
+          "0.7220"
+        ],
+        [
+          "Ridge + Polymarket",
+          "0.6823"
+        ],
+        [
+          "IV persistence",
+          "0.6840"
+        ]
+      ]
+    },
+    "body": [
+      "5.51% lower MAE than market-control Ridge",
+      "Short-series uncertainty interval includes zero"
+    ],
+    "seconds": 50,
+    "notes": "The choice of benchmark changes the practical interpretation. A paired Ridge gain is visible, but a nearly free persistence forecast is almost as accurate. MAE is in volatility percentage points, not option-price dollars.",
+    "source": "SpyForecast; Polymarket; final_test_results.csv"
+  },
+  {
+    "title": "Two election cycles drive the primary study",
+    "subtitle": "Calendar alignment and missingness reduce the available daily sample",
+    "table": {
+      "columns": [
+        "Event",
+        "Trading dates",
+        "Eligible rows",
+        "Role"
+      ],
+      "rows": [
+        [
+          "2024",
+          "135",
+          "133",
+          "Primary"
+        ],
+        [
+          "2026",
+          "331",
+          "317",
+          "Primary"
+        ],
+        [
+          "2022",
+          "62",
+          "18",
+          "Training sensitivity"
+        ]
+      ]
+    },
+    "body": [
+      "2022 has unverified timestamps and a residual price",
+      "2028 has only five overlapping dates"
+    ],
+    "seconds": 60,
+    "notes": "The 2026 market begins in 2025. Training and testing days are related observations rather than independent elections. Raw outcome totals are preserved without normalization. Comparable 2022 IV is now available, but election-price quality remains provisional.",
+    "source": "SpyForecast; Polymarket; final_coverage.csv"
+  },
+  {
+    "title": "Predict the next actual trading session",
+    "subtitle": "Forecast after provider EOD data become available, using earlier noon election prices",
+    "table": {
+      "columns": [
+        "Split",
+        "Forecast period",
+        "Rows"
+      ],
+      "rows": [
+        [
+          "Training",
+          "2024-Apr 2026",
+          "328"
+        ],
+        [
+          "Validation",
+          "May-Aug 2026",
+          "83"
+        ],
+        [
+          "Final test",
+          "Sep-Nov 2026",
+          "37"
+        ]
+      ]
+    },
+    "body": [
+      "Target: next-session IV30 minus current IV30",
+      "Purge split boundaries and unusable target sessions"
+    ],
+    "seconds": 60,
+    "notes": "Exact publication times are unknown. September 22 must target September 23, whose IV is unusable, so the pair is dropped. Both feature sets include days until Election Day, preventing a simple calendar effect from being attributed to Polymarket.",
+    "source": "analysis_specification.json; split_counts.csv; NYSE calendar"
+  },
+  {
+    "title": "Most added complexity loses to persistence",
+    "subtitle": "Every prespecified forecast remains visible, with identical final-test dates",
+    "table": {
+      "columns": [
+        "Forecast",
+        "MAE (vol pts)",
+        "RMSE (vol pts)"
+      ],
+      "rows": [
+        [
+          "Persistence",
+          "0.6840",
+          "0.9023"
+        ],
+        [
+          "Ridge market controls",
+          "0.7220",
+          "0.8929"
+        ],
+        [
+          "Ridge + Polymarket",
+          "0.6823",
+          "0.8880"
+        ],
+        [
+          "Lasso market controls",
+          "0.6854",
+          "0.8882"
+        ],
+        [
+          "Lasso + Polymarket",
+          "0.6854",
+          "0.8882"
+        ],
+        [
+          "Boosted trees market controls",
+          "0.7228",
+          "0.9240"
+        ],
+        [
+          "Boosted trees + Polymarket",
+          "0.7222",
+          "0.9140"
+        ]
+      ]
+    },
+    "seconds": 65,
+    "notes": "Ridge is the primary comparison. Validation chooses each version's penalty or tree setting, with training-only scaling. Models are refit on development data and frozen for testing. Lasso's two versions make identical forecasts. Do not select a new winner using this test table.",
+    "source": "final_test_results.csv; selected_model_settings.json"
+  },
+  {
+    "title": "The sample leaves substantial uncertainty",
+    "subtitle": "Five-session descriptive block interval for paired Ridge MAE difference",
+    "body": [
+      "Polymarket minus market MAE: -0.0398 vol points",
+      "95% interval: -0.0695 to +0.0182 vol points",
+      "Flag-0 and 2022-training checks preserve the paired direction",
+      "Daily observations do not establish cross-election reliability"
+    ],
+    "seconds": 60,
+    "notes": "Negative differences favor Polymarket. The interval crosses zero. Blocks contain consecutive actual sessions, and do not jump across excluded dates. Two thousand seeded draws describe this short sequence, not a population of independent elections.",
+    "source": "paired_error_uncertainty.json; sensitivity_results.csv"
+  },
+  {
+    "title": "Hold the selected option contracts fixed",
+    "subtitle": "A $10,000 long straddle entered 20 NYSE sessions before each election",
+    "table": {
+      "columns": [
+        "Event",
+        "Strike",
+        "Expiration",
+        "Pairs",
+        "Cash"
+      ],
+      "rows": [
+        [
+          "2022",
+          "358",
+          "Nov 9",
+          "4",
+          "$190"
+        ],
+        [
+          "2024",
+          "573",
+          "Nov 8",
+          "4",
+          "$760"
+        ],
+        [
+          "2026",
+          "781",
+          "Nov 6",
+          "4",
+          "$552"
+        ]
+      ]
+    },
+    "body": [
+      "Recovered 21 observed sessions in 2022 and 2024",
+      "2026 has only entry noon trades for the fixed IDs"
+    ],
+    "seconds": 65,
+    "notes": "We select once at entry, with common strike and expiration and no daily reselection. Wider chains recover earlier-year fixed contracts that disappeared from filtered files. The 2026 quote gate stays closed, so it cannot support an observed-price forecast test.",
+    "source": "fixed_portfolio_positions.csv; portfolio_coverage.csv; chain mirror"
+  },
+  {
+    "title": "Forecasts change conditional theoretical values",
+    "subtitle": "Twenty 2026 valuations use the same observed next-day SPY price for every method",
+    "body": [
+      "Polymarket minus market mean value: -$58.63",
+      "MAE versus realized-IV30 theory changes by -$26.82",
+      "1.5% assumed dividend yield and prior Treasury rate proxy",
+      "Observed-price accuracy remains untested"
+    ],
+    "seconds": 70,
+    "notes": "These differences are conditional on a realized next-day stock price, so they are not complete advance forecasts or trading profits. The error reference uses realized next-day provider IV30 in the same theoretical pricing model. A single constant-maturity IV is imperfect for aging fixed contracts.",
+    "source": "conditional_portfolio_summary.csv; FRED DGS1MO; Black-Scholes illustration"
+  },
+  {
+    "title": "Pricing assumptions and assignment matter",
+    "subtitle": "European pricing approximates American SPY contracts",
+    "body": [
+      "Vary dividends from 0% to 3% and contract IV by +/-3 vol points",
+      "Separate short-call example: deliver 400 shares, receive $312,400",
+      "Separate short-put example: buy 400 shares, pay $312,400",
+      "The chosen long straddle has no short-position assignment"
+    ],
+    "seconds": 50,
+    "notes": "The assignment examples describe hypothetical short legs, not the actual long illustration. Cash obligations are gross of premiums and hedges. European pricing ignores early exercise, and the rate is not a matched zero-coupon curve. Assumption sensitivity can exceed small forecast-driven differences.",
+    "source": "pricing_assumption_sensitivity.csv; assignment_mechanics.csv; Options Industry Council"
+  },
+  {
+    "title": "Further validation is needed before practical use",
+    "subtitle": "A small Ridge gain on one short test supports a cautious conclusion",
+    "body": [
+      "Persistence nearly matches the Polymarket model",
+      "Test future elections and verify publication-time availability",
+      "Obtain comparable fixed-contract quotes for 2026",
+      "Keep conditional valuation separate from observed-price accuracy"
+    ],
+    "seconds": 40,
+    "notes": "Close by answering the original decision: the current evidence supports further research, not a dependable trading advantage. AI assisted implementation and drafting. The team must independently check results, confirm names, complete private evaluations and rehearse.",
+    "source": "Final_Project.ipynb findings, limits, and final AI/source disclosure"
+  }
+]

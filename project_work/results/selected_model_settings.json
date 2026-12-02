@@ -1,0 +1,24 @@
+{
+  "Ridge | market": {
+    "alpha": 100
+  },
+  "Ridge | plus_polymarket": {
+    "alpha": 1000
+  },
+  "Lasso | market": {
+    "alpha": 0.1
+  },
+  "Lasso | plus_polymarket": {
+    "alpha": 0.1
+  },
+  "Boosted trees | market": {
+    "n_estimators": 100,
+    "max_depth": 2,
+    "learning_rate": 0.03
+  },
+  "Boosted trees | plus_polymarket": {
+    "n_estimators": 100,
+    "max_depth": 1,
+    "learning_rate": 0.03
+  }
+}
