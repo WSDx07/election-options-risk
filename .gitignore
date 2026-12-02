@@ -3,3 +3,7 @@
 
 # Large raw source data and derived SPY data pending redistribution review
 *.parquet
+node_modules/
+.codex-finalizer/
+.presentation-draft/
+tmp/

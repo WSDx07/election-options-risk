@@ -1,0 +1,4 @@
+split,n,first_forecast,last_forecast,last_target
+train,328,2024-04-26,2026-04-29,2026-04-30
+validation,83,2026-05-01,2026-08-28,2026-08-31
+final_test,37,2026-09-01,2026-11-02,2026-11-03

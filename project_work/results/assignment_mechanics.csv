@@ -1,0 +1,7 @@
+event_year,hypothetical_short_leg,contracts,strike,shares_delivered,shares_purchased,strike_cash_received_usd,strike_cash_paid_usd
+2022,call,4,358.0,400,0,143200.0,0.0
+2022,put,4,358.0,0,400,0.0,143200.0
+2024,call,4,573.0,400,0,229200.0,0.0
+2024,put,4,573.0,0,400,0.0,229200.0
+2026,call,4,781.0,400,0,312400.0,0.0
+2026,put,4,781.0,0,400,0.0,312400.0

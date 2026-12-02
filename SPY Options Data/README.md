@@ -2,7 +2,15 @@
 
 These files support the exploratory FIN-690ML project. The SPY stock and options data come from the [Syncster historical market dataset](https://huggingface.co/datasets/syncster-data/historical-market-data). The provider describes it as research/education data supplied as-is; its license is listed as “other.” Confirm terms before redistribution. The source contains one-minute OHLCV trade bars, **not bid/ask quotes or provider-supplied option implied volatility**. Its accuracy and timestamp conventions have not been independently verified.
 
-## Files
+## Executed project inputs
+
+The primary notebook now uses `spy_provider_iv30_history_2021_2026.csv`, a frozen extension of the same SpyForecast series. It covers every NYSE session from January 2021 through November 13, 2026 and exactly matches the original 642-row file on overlapping values. Its 2022 IV30 permits a separately labeled training sensitivity; the provisional 2022 election series remains outside the primary model because its timing and residual-price construction are unverified. Primary forecast targets end November 3, before the provider method change.
+
+`fixed_portfolio_positions.csv` records the fixed, pre-fit selection rule's call and put in each year. `fixed_portfolio_observed_history.csv` recovers the selected 2022/2024 IDs from unrestricted upstream chains, with both contracts present on all 21 entry-through-election sessions per year. For the selected 2026 IDs, only entry noon trades are present; subsequent dates are missing, and comparable end-of-day quote validation is unavailable. These earlier-year observed histories are descriptive, not held-out primary forecast tests.
+
+`treasury_dgs1mo_2021_2026.csv` supplies frozen daily Treasury observations for the complete valuation window; notebook joins use strictly prior observations and reconcile to original entry rates. `Supporting Files/project_source_manifest.json` records source URLs, commits, hashes, attribution and selection rules. Rebuild new inputs with `scripts/prepare_project_data.py`; the notebook runs offline from the frozen files. Original extracts and their caveats below are preserved. Primary attribution: **SpyForecast, spyforecast.com**, CC BY-NC-SA 4.0. The option-chain mirror labels its repository MIT, while underlying market-data provenance and rights remain independently unverified.
+
+## Original files
 
 - `spy_noon_option_trade_bars.csv` — selected SPY option trade bars near noon.
 - `spy_options_polymarket_joined.csv` — those option bars joined to daily Polymarket prices.

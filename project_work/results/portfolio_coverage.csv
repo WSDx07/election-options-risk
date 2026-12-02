@@ -1,0 +1,4 @@
+event_year,expected_sessions,both_prices_present_sessions,both_usable_EOD_quotes_sessions,last_observed_date,held_out_observed_price_gate
+2022,21,21,21,2022-11-08,False
+2024,21,21,21,2024-11-05,False
+2026,21,1,0,2026-10-06,False
