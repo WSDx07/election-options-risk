@@ -1,0 +1,5 @@
+exercise,model,training_n,MAE_vol_points,RMSE_vol_points,n
+flag_0_only,Ridge | market,360,0.7297940091861829,0.8973591851488499,35
+flag_0_only,Ridge | plus_polymarket,360,0.7011452006363141,0.8937594821573551,35
+add_provisional_2022_training,Ridge | market,429,0.716610504991605,0.8913512592990435,37
+add_provisional_2022_training,Ridge | plus_polymarket,429,0.6774695382278079,0.8890915727312858,37

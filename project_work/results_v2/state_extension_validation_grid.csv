@@ -1,0 +1,37 @@
+model,setting,validation_MAE
+Ridge | market,"{""alpha"": 0.1}",0.7252253917536324
+Ridge | market,"{""alpha"": 1}",0.724493807499208
+Ridge | market,"{""alpha"": 10}",0.7206069680889672
+Ridge | market,"{""alpha"": 100}",0.715620652005409
+Ridge | market,"{""alpha"": 1000}",0.7201704600677414
+Ridge | congress,"{""alpha"": 0.1}",0.9062497866533855
+Ridge | congress,"{""alpha"": 1}",0.9044254140036495
+Ridge | congress,"{""alpha"": 10}",0.8685075257950995
+Ridge | congress,"{""alpha"": 100}",0.7531491919182146
+Ridge | congress,"{""alpha"": 1000}",0.7197066193575125
+Ridge | congress_plus_states,"{""alpha"": 0.1}",1.3167380358752636
+Ridge | congress_plus_states,"{""alpha"": 1}",1.2583424547667705
+Ridge | congress_plus_states,"{""alpha"": 10}",1.0071431289133643
+Ridge | congress_plus_states,"{""alpha"": 100}",0.7610590802882176
+Ridge | congress_plus_states,"{""alpha"": 1000}",0.7200194912897202
+Lasso | market,"{""alpha"": 0.001}",0.7244512945967002
+Lasso | market,"{""alpha"": 0.01}",0.7180904877111925
+Lasso | market,"{""alpha"": 0.1}",0.7193074666127303
+Lasso | market,"{""alpha"": 1.0}",0.7286618859018161
+Lasso | congress,"{""alpha"": 0.001}",0.905761834930706
+Lasso | congress,"{""alpha"": 0.01}",0.8526308656265807
+Lasso | congress,"{""alpha"": 0.1}",0.7193074666127303
+Lasso | congress,"{""alpha"": 1.0}",0.7286618859018161
+Lasso | congress_plus_states,"{""alpha"": 0.001}",1.29241852944034
+Lasso | congress_plus_states,"{""alpha"": 0.01}",1.0118278241278784
+Lasso | congress_plus_states,"{""alpha"": 0.1}",0.7194659420060675
+Lasso | congress_plus_states,"{""alpha"": 1.0}",0.7286618859018161
+Boosted trees | market,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}",0.7315483406119235
+Boosted trees | market,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}",0.7260182508975064
+Boosted trees | market,"{""n_estimators"": 200, ""max_depth"": 1, ""learning_rate"": 0.05}",0.7313039575183218
+Boosted trees | congress,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}",0.7311768586977215
+Boosted trees | congress,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}",0.7737437811737506
+Boosted trees | congress,"{""n_estimators"": 200, ""max_depth"": 1, ""learning_rate"": 0.05}",0.8308217199535135
+Boosted trees | congress_plus_states,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}",0.7414474287749434
+Boosted trees | congress_plus_states,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}",0.7778251155458624
+Boosted trees | congress_plus_states,"{""n_estimators"": 200, ""max_depth"": 1, ""learning_rate"": 0.05}",0.8125937920367148

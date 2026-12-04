@@ -1,0 +1,26 @@
+{
+  "specification_sha256": "866bae69b54a5943bc762f5f510b790515be910f27ec1674adac6277dc8ada42",
+  "primary_test_n": 37,
+  "training_n": 328,
+  "validation_n": 83,
+  "provisional_2022_rows": 18,
+  "ridge_market_MAE_vol_points": 0.7220399547664527,
+  "ridge_polymarket_MAE_vol_points": 0.6822513971844574,
+  "ridge_MAE_difference_vol_points": -0.03978855758199529,
+  "ridge_MAE_change_pct": -5.510575601715156,
+  "persistence_MAE_vol_points": 0.6839629729729731,
+  "ridge_polymarket_MAE_change_vs_persistence_pct": -0.2502439249124966,
+  "portfolio_valuation_n": 20,
+  "portfolio_mean_polymarket_minus_market_usd": -58.63151128674872,
+  "portfolio_theoretical_reference_MAE_difference_usd": -26.823062580217368,
+  "observed_2026_price_gate": false,
+  "forecast_IV_bound_hits": 0,
+  "block_interval": {
+    "mean_MAE_difference_vol_points": -0.03978855758199514,
+    "descriptive_block_interval_low": -0.06952527134008459,
+    "descriptive_block_interval_high": 0.018201530810766513,
+    "block_length_sessions": 5,
+    "available_contiguous_blocks": 29
+  },
+  "primary_conclusion": "Polymarket Ridge MAE was 5.51% lower than market-control Ridge in the within-2026 test."
+}

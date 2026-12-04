@@ -1,0 +1,8 @@
+model,MAE_vol_points,RMSE_vol_points,n,selected_setting
+Persistence,0.7279039759036146,0.9900271336387523,83,{}
+Ridge | market,0.7112061742630479,0.95387743824114,83,"{""alpha"": 100}"
+Ridge | plus_polymarket,0.7188186104150401,0.9707014160393769,83,"{""alpha"": 1000}"
+Lasso | market,0.7135466122378524,0.9629477578657477,83,"{""alpha"": 0.1}"
+Lasso | plus_polymarket,0.7135466122378524,0.9629477578657477,83,"{""alpha"": 0.1}"
+Boosted trees | market,0.7204131086369504,0.946868692702427,83,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}"
+Boosted trees | plus_polymarket,0.7332608509756771,0.964217429750298,83,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}"

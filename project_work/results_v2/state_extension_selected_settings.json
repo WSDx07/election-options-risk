@@ -1,0 +1,35 @@
+{
+  "Ridge | market": {
+    "alpha": 100
+  },
+  "Ridge | congress": {
+    "alpha": 1000
+  },
+  "Ridge | congress_plus_states": {
+    "alpha": 1000
+  },
+  "Lasso | market": {
+    "alpha": 0.01
+  },
+  "Lasso | congress": {
+    "alpha": 0.1
+  },
+  "Lasso | congress_plus_states": {
+    "alpha": 0.1
+  },
+  "Boosted trees | market": {
+    "n_estimators": 100,
+    "max_depth": 2,
+    "learning_rate": 0.03
+  },
+  "Boosted trees | congress": {
+    "n_estimators": 100,
+    "max_depth": 1,
+    "learning_rate": 0.03
+  },
+  "Boosted trees | congress_plus_states": {
+    "n_estimators": 100,
+    "max_depth": 1,
+    "learning_rate": 0.03
+  }
+}

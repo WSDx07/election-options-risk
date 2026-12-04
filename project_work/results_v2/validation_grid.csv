@@ -1,0 +1,25 @@
+model,setting,MAE_vol_points,RMSE_vol_points,n
+Ridge | market,"{""alpha"": 0.1}",0.7211191391071596,0.9638475449460902,83
+Ridge | market,"{""alpha"": 1}",0.7206004206511684,0.9632384188376687,83
+Ridge | market,"{""alpha"": 10}",0.7178348885094886,0.9590738510861371,83
+Ridge | market,"{""alpha"": 100}",0.7112061742630479,0.95387743824114,83
+Ridge | market,"{""alpha"": 1000}",0.7169060390378581,0.9684016775389958,83
+Ridge | plus_polymarket,"{""alpha"": 0.1}",0.9242936858749544,1.1226749512604886,83
+Ridge | plus_polymarket,"{""alpha"": 1}",0.9202519446510978,1.1190807095495292,83
+Ridge | plus_polymarket,"{""alpha"": 10}",0.8855455839145041,1.0896340014494899,83
+Ridge | plus_polymarket,"{""alpha"": 100}",0.7656848543962627,0.9911380264829249,83
+Ridge | plus_polymarket,"{""alpha"": 1000}",0.7188186104150401,0.9707014160393769,83
+Lasso | market,"{""alpha"": 0.001}",0.7203180603576942,0.9629500776196432,83
+Lasso | market,"{""alpha"": 0.01}",0.7143052848833323,0.956827986921911,83
+Lasso | market,"{""alpha"": 0.1}",0.7135466122378524,0.9629477578657477,83
+Lasso | market,"{""alpha"": 1.0}",0.7303206725683221,0.9905222771462722,83
+Lasso | plus_polymarket,"{""alpha"": 0.001}",0.9177889102332499,1.1178642320677612,83
+Lasso | plus_polymarket,"{""alpha"": 0.01}",0.8599917851869716,1.06937917034004,83
+Lasso | plus_polymarket,"{""alpha"": 0.1}",0.7135466122378524,0.9629477578657477,83
+Lasso | plus_polymarket,"{""alpha"": 1.0}",0.7303206725683221,0.9905222771462722,83
+Boosted trees | market,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}",0.7308872481841449,0.9574990941317651,83
+Boosted trees | market,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}",0.7204131086369504,0.946868692702427,83
+Boosted trees | market,"{""n_estimators"": 200, ""max_depth"": 1, ""learning_rate"": 0.05}",0.7289867094362784,0.9532883127106991,83
+Boosted trees | plus_polymarket,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}",0.7332608509756771,0.964217429750298,83
+Boosted trees | plus_polymarket,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}",0.7728171971315009,0.9852278544337021,83
+Boosted trees | plus_polymarket,"{""n_estimators"": 200, ""max_depth"": 1, ""learning_rate"": 0.05}",0.7880777602332317,0.9903985725956224,83

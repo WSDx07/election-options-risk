@@ -1,0 +1,76 @@
+{
+  "boosting_grid": [
+    {
+      "learning_rate": 0.03,
+      "max_depth": 1,
+      "n_estimators": 100
+    },
+    {
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    {
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "n_estimators": 200
+    }
+  ],
+  "bootstrap": {
+    "block_length": 5,
+    "draws": 2000
+  },
+  "fit_policy": "tune on train/validation, refit on train+validation, freeze throughout final test",
+  "forecast_cutoff": "after current provider EOD data becomes available; publication time unknown",
+  "lasso_alphas": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "metric": "IV-change MAE in volatility percentage points",
+  "portfolio": {
+    "budget_usd": 10000,
+    "cash_interest_assumed": 0.0,
+    "contract_multiplier": 100,
+    "dividend_yield_assumed": 0.015,
+    "dte_range": [
+      25,
+      35
+    ],
+    "entry_sessions_before_election": 20,
+    "expiry_after_election": true,
+    "iv_cap": 5.0,
+    "iv_floor": 0.0001,
+    "strategy": "long same-strike call and put",
+    "strike_to_spot": 1.0,
+    "target_dte": 30,
+    "transaction_costs_assumed": 0.0
+  },
+  "primary_events": [
+    2024,
+    2026
+  ],
+  "primary_model": "Ridge",
+  "ridge_alphas": [
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "secondary_metric": "RMSE",
+  "seed": 690,
+  "sensitivity_event": 2022,
+  "target": "iv30 on next actual NYSE session minus current iv30",
+  "test_end": "2026-11-03",
+  "test_start": "2026-09-01",
+  "train_end": "2026-04-30",
+  "usable_chain_flags": [
+    0,
+    5
+  ],
+  "validation_end": "2026-08-31",
+  "validation_start": "2026-05-01",
+  "version": "2026-12-01-v1"
+}
