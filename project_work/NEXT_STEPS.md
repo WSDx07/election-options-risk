@@ -8,6 +8,8 @@ The project is feasible as an **exploratory forecasting case study**. The centra
 
 On 37 final-test dates within the 2026 election cycle, Ridge with Polymarket features had MAE of 0.6823 volatility points, compared with 0.7220 for market-only Ridge and 0.6840 for persistence. The 5.51% improvement against market-only Ridge is much larger than the 0.25% improvement against persistence. The descriptive paired block interval includes zero, and the test covers only part of one election cycle. These results warrant a cautious conclusion; they do not prove that a larger sample would reveal an effect.
 
+The professor suggested adding state-level election markets. The agreed extension focuses on competitive Senate races, selected separately by election year using pre-election information. This is exploratory: the existing 2026 test has been viewed, and more markets do not create independent election cycles or guarantee statistical significance.
+
 The proposal contemplated outcome-specific, Polymarket-weighted election scenarios. The current portfolio application instead uses conditional theoretical valuations, including the observed next-day SPY price, and lacks comparable 2026 option quotes for an independent observed-price test. Explain this change and verify whether it is acceptable under the official course requirements.
 
 ## Suggested order of work
@@ -29,14 +31,36 @@ The proposal contemplated outcome-specific, Polymarket-weighted election scenari
 - [ ] Review the block interval's assumptions and limitations. Daily observations are dependent, and a short within-cycle interval cannot demonstrate reliability across elections.
 - [ ] Independently run the notebook from a fresh kernel using the intended submission files and environment. Record any failures, missing dependencies, or differences from saved outputs. Keep the final disclosure accurate.
 
-### 3. Improve the portfolio explanation
+### 3. Select and collect competitive Senate markets
+
+- [ ] Select competitive general-election Senate races separately for 2024 and 2026 using archived race ratings or forecasts published before the applicable modeling period. Record the source, publication date, selection rule, state list, and exclusions; do not select races using eventual outcomes or final-test performance.
+- [ ] Identify each matching Polymarket general-election contract and verify state, candidate, party, token, resolution rules, and available dates. Exclude primaries and unverified party mappings; keep independent or ambiguous races separate rather than forcing a party label.
+- [ ] Retrieve historical observations in explicit date ranges. Select the latest price at or before noon New York time for each calendar day; retain timestamps, observation age, missingness, provenance and timezone handling. Do not interpolate using later observations or assume an API timestamp proves quote freshness.
+- [ ] Investigate 2022 state-race data in `tanaerao/polymarket-midterms`. Include it only in a separately labeled sensitivity if its source timestamp timezone and contract mapping can be verified; otherwise document the gap and do not present it as leakage-safe noon data.
+- [ ] Prepare daily state-level files and a coverage table by election year and race, including start/end dates, missingness, stale observations, and usable race counts. Check rights before redistribution.
+
+**Deliverable:** documented state-market files and a coverage decision before modeling. No state-level collection or validation is implied by this checklist.
+
+### 4. Add a state-level exploratory comparison
+
+- [ ] Keep the original IV30 target, chronological split boundaries, persistence benchmark, existing models, saved results and conclusion intact. The 2026 test has already been reviewed, so label the added comparison exploratory, not an independent new final test.
+- [ ] For each day, construct the average Democratic-price level and average absolute trading-day price change across the preselected races. Retain the count of contributing races; require at least two valid races and leave incomplete aggregates missing instead of filling with zero. If fewer than two reliable races are available for an election, omit that year's expanded comparison and report the gap.
+- [ ] Compare market-only, market plus congressional-control prices, and market plus congressional-control and state-race features on identical eligible dates. Recompute baseline scores on that common sample so a change in coverage is not mistaken for an improvement.
+- [ ] Use Ridge for the main exploratory comparison, with Lasso and constrained boosted trees as secondary comparisons. Fit preprocessing on training data only, tune using training and validation data, and report MAE, RMSE, sample counts, differences against the congressional model and persistence, and date-level results.
+- [ ] Assess uncertainty and dependence, preserve all negative or mixed results, and explain that extra state markets or daily observations do not add independent elections, guarantee statistical significance, establish causality, or validate future-election performance.
+- [ ] Verify candidate-to-party mapping, token IDs, daylight-saving transitions, no post-cutoff observations, duplicate timestamps, split boundaries, identical comparison dates, missingness, and training-only preprocessing. Update notebook documentation and disclosure while preserving the original analysis and results.
+
+**Deliverable:** clearly labeled exploratory results and a data-quality summary, or a documented explanation if coverage is insufficient.
+
+### 5. Improve the portfolio explanation
 
 - [ ] Explain why the scope changed from outcome-weighted scenarios to conditional theoretical values and identify any course requirement that remains unmet.
+- [ ] Independently verify and investigate the saved 2024 observed-versus-theoretical portfolio pricing gap, including contract maturity, IV30 versus contract IV, dividend assumptions, quote timing, and calculation accuracy. Do not attribute the gap to any one cause before testing.
 - [ ] Clearly distinguish theoretical values from observed option prices, and state that using realized next-day SPY makes the exercise conditional rather than a complete advance forecast.
 - [ ] Keep the 2026 observed-price gate closed unless comparable independent fixed-contract quotes are actually obtained and checked. Do not report theoretical reference errors as observed option-price errors or trading profit.
 - [ ] Explain the limits of applying IV30 to aging fixed contracts, as well as the Black–Scholes, dividend, interest-rate, and exercise assumptions. Keep the short-assignment example separate from the long-straddle position.
 
-### 4. Revise the report and presentation
+### 6. Revise the report and presentation
 
 - [ ] Lead with the research question, practical decision, benchmark, and restrained result. Put the persistence comparison and uncertainty alongside the Ridge comparison.
 - [ ] Make the proposal deviation and the limited independent election evidence visible in the report's main narrative.
@@ -65,6 +89,18 @@ Use these prompts separately so the team can review each change. Supply the offi
 
 > Inspect the current Ridge evaluation and propose a small number of meaningful diagnostics for whether the paired result is sensitive to penalty choice or individual test dates. If feasible, implement a same-penalty comparison and a date-level influence summary as clearly labeled exploratory analyses. Preserve the existing primary specification, selected settings, test results, and conclusions; do not select a new winner on the final test. Explain what each diagnostic can and cannot establish and verify the calculations.
 
+### Audit and collect competitive Senate markets
+
+> Inspect the existing project and source documentation, then select competitive general-election Senate races separately for 2024 and 2026 using archived ratings available before the modeling period. Record the selection cutoff, all exclusions, party and token mappings, timestamps, missingness and rights. Retrieve daily at-or-before-noon New York observations with source timestamps and age flags. Investigate 2022 but use it as a separate sensitivity only if timezone and mapping are verified. Never interpolate using future prices. Prepare data and coverage documentation; report gaps without inventing observations.
+
+### Compare the state-level extension
+
+> Preserve the existing primary results and split dates. Add an explicitly exploratory comparison of market-only, market plus congressional-control, and market plus congressional-control plus state-race features, using the same eligible dates. Build average Democratic-price and average absolute change features using at least two valid preselected races; retain contributing counts. Fit preprocessing on training data only, tune Ridge on validation data with Lasso and constrained boosting as secondary models, and report MAE, RMSE, coverage and comparisons with persistence. The 2026 test has already been viewed: do not call it a new independent test or imply extra state markets resolve limited independent elections. Check token mapping, timezones, cutoff, missingness and split leakage.
+
+### Investigate portfolio pricing gap
+
+> Independently review the fixed-contract 2024 observed and theoretical portfolio values and verify their calculations. Investigate maturity mismatch, contract-specific versus IV30 volatility, quote timing, dividend assumptions and other documented pricing limitations. Report the findings as descriptive; do not invent observed 2026 quotes or treat theoretical values as realized trading profits. Preserve existing primary results.
+
 ### Review uncertainty and sample limitations
 
 > Review the existing five-session block-resampling code and interpretation. Check how gaps, block construction, and resampling are handled, and explain the limits of inference with 37 dependent test observations from one election cycle. Suggest or implement only justified, clearly labeled sensitivity checks, without claiming cross-election significance or presenting exploratory results as preregistered. Preserve the original primary analysis.
@@ -88,6 +124,8 @@ Use these prompts separately so the team can review each change. Supply the offi
 ## Team decisions still needed
 
 - Who will independently validate the data, modeling, report, and slides?
+- Which archived pre-election ratings and cutoff dates will determine competitive Senate-race selection for each year?
+- Who will collect and verify state-market data and check source permissions?
 - Does the instructor accept the revised portfolio scope, or is a specific scenario analysis required?
 - What files and dependencies must be included for the grader to run the notebook?
 - Who will check the final course instructions, complete the confidential peer evaluations, and submit each deliverable?
