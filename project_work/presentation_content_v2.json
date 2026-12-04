@@ -207,43 +207,39 @@
     "source": "Final_Project_v2.ipynb; state_extension_test_results.csv"
   },
   {
-    "title": "State-model errors vary across test dates",
-    "subtitle": "Five largest absolute paired differences on the previously viewed test",
+    "title": "Forecast timing and influential dates",
+    "subtitle": "MAE in volatility points; exploratory analysis of the previously viewed 2026 test",
     "table": {
       "columns": [
-        "Forecast date",
-        "State minus congressional error (vol points)"
+        "Forecast",
+        "31-63 days (n=16)",
+        "1-30 days (n=21)"
       ],
       "rows": [
         [
-          "2026-10-09",
-          "-0.0244"
+          "Persistence",
+          "0.7241",
+          "0.6534"
         ],
         [
-          "2026-10-15",
-          "+0.0252"
+          "Congressional Ridge",
+          "0.7377",
+          "0.6318"
         ],
         [
-          "2026-10-26",
-          "+0.0562"
-        ],
-        [
-          "2026-10-30",
-          "-0.0322"
-        ],
-        [
-          "2026-11-02",
-          "+0.0361"
+          "Congressional + states",
+          "0.7381",
+          "0.6328"
         ]
       ]
     },
     "body": [
-      "Positive values mean the state model had higher error",
-      "These are descriptive diagnostics, not a basis for tuning"
+      "Oct 26: state error exceeded congressional by 0.0562 vol points",
+      "The 30-day cutoff was chosen after reviewing the test"
     ],
-    "seconds": 32,
-    "notes": "The complete paired-error chart is in the v2 report. Dates shown have the largest absolute state-minus-congressional absolute-error differences, selected after reviewing the test. Units are volatility points, and a negative number favors the state model. Differences may be influenced by only a few days.",
-    "source": "project_work/results_v2/state_extension_test_predictions.csv"
+    "seconds": 40,
+    "notes": "Secondary question: How does forecast performance change as Election Day approaches, and are the overall results driven by a few particular days? Periods use forecast dates and calendar days to November 3, with 16 and 21 observations. All MAEs are volatility points. Oct 26 contributes +0.0562 / 37 = +0.0015 vol points to the full average state-minus-congressional MAE gap; other dates offset it. This test and cutoff were previously reviewed, conditions differ, and no causal proximity claim or new model selection is justified.",
+    "source": "state_extension_timing_results.csv; state_extension_timing_date_details.csv"
   },
   {
     "title": "The sample leaves substantial uncertainty",

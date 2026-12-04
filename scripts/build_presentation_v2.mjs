@@ -38,7 +38,7 @@ for(let i=0;i<slides.length;i++){
       const values=[content.table.columns,...content.table.rows];
       const columns=values[0].length;
       const height=values.length*((i===4||i===6)?45:52);
-      const widths=(i===4||i===5)?[630,253,253]:i===6?[435,701]:Array(columns).fill(1136/columns);
+      const widths=(i===4||i===5)?[630,253,253]:i===6?[500,318,318]:Array(columns).fill(1136/columns);
       const table=slide.tables.add({rows:values.length,columns,left:72,top:y,width:1136,height,
         columnWidths:widths,values});
       table.cells.block({row:0,column:0,rowCount:values.length,columnCount:columns}).assign({

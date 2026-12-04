@@ -120,6 +120,12 @@ The state files provide five races in each year. The notebook verifies matching 
 | Ridge: market + congressional | 0.6776 | 0.8913 | 37 |
 | Ridge: market + congressional + state | 0.6784 | 0.8910 | 37 |
 
+## Forecast timing and influential dates
+
+Our secondary question is: How does forecast performance change as Election Day approaches, and are the overall results driven by a few particular days? For forecast dates 31-63 calendar days before the November 3 election (September 1-October 2; 16 eligible forecasts), congressional and state Ridge MAE were 0.7377 and 0.7381. Within 1-30 days (October 5-November 2; 21 eligible forecasts), the respective MAEs were 0.6318 and 0.6328. Both models had lower average errors in the later group, while state features slightly increased MAE in both groups. The groups differ in market conditions and size, so this does not establish that proximity improved forecasts.
+
+The largest absolute paired difference was October 26, when state Ridge's absolute error exceeded congressional Ridge by 0.0562 volatility points, contributing 0.0015 points to the 37-day average. Other large daily differences favor the state model, partly offsetting this contribution. The 30-day cutoff and influential-date review were chosen after seeing the test; the small, dependent groups cover one election cycle. They are descriptive, do not establish causality, and cannot support retuning or model selection on the same test.
+
 ## Diagnostics and sensitivity
 
 The cumulative squared-error graph shows when the primary models gain or lose against

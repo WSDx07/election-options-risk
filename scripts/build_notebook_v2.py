@@ -136,6 +136,57 @@ else:
 '''
 pos = next(i for i,c in enumerate(cells) if c.cell_type == 'markdown' and c.source.startswith('## Part E:'))
 cells[pos:pos] = [nbf.v4.new_markdown_cell(dedent(text).strip()), nbf.v4.new_code_cell(dedent(program).strip()), nbf.v4.new_markdown_cell('The state-extended Ridge and congressional-only Ridge use the same validation-selected penalty in this run. The state result should be read against both the congressional-only model and persistence. A small MAE difference may be driven by a few dates; the saved errors show those contributions. Ridge coefficients describe conditional, regularized associations, and correlated prices and shrinkage make them unsuitable as causal effects or definitive rankings. The state data add detail within the same two election cycles, not independent election tests. Contract resolution, ex-ante race selection, underlying trade freshness and rights remain unresolved.'), nbf.v4.new_markdown_cell('The original portfolio application below retains the original forecasts. It is conditional on observed next-day SPY, not a complete advance portfolio forecast or observed 2026 trading result. The proposed outcome-weighted scenarios are not estimated; instructor acceptance of the changed scope remains to be confirmed.')]
+timing_text = r"""
+## Exploratory secondary question: forecast timing and influential dates
+
+**How does forecast performance change as Election Day approaches, and are the overall results driven by a few particular days?** We describe the already-viewed 2026 test using forecast dates 31-63 versus 1-30 calendar days before November 3. The 30-day boundary was chosen after the test was reviewed and is illustrative, not a validated threshold. Both periods contain the same eligible dates for each forecast; unavailable sessions are not filled. MAE is in volatility points. The periods differ in sample size and conditions, and this is one election cycle, so the comparison does not establish an election-proximity effect or identify a new model to deploy.
+
+A date's contribution to the overall state-minus-congressional MAE difference is its paired absolute-error difference divided by all 37 test dates. Positive values favor congressional Ridge and negative values favor the state extension. Ranking by absolute difference is a descriptive review of the held-out test, not a feature-selection or retuning procedure.
+"""
+timing_code = r"""
+timing = s_dates.copy().sort_values("date")
+timing["days_before_election"] = (ELECTION_DATES[2026] - timing.date).dt.days
+assert timing.date.is_unique and timing.days_before_election.between(1, 63).all()
+timing["period"] = np.where(timing.days_before_election <= 30, "1-30 days", "31-63 days")
+timing_models = ["Persistence", "Ridge | market", "Ridge | congress", "Ridge | congress_plus_states"]
+period_rows = []
+for period in ["31-63 days", "1-30 days"]:
+    group = timing[timing.period == period]
+    for name in timing_models:
+        period_rows.append({"period": period, "n": len(group), "first_date": group.date.min(), "last_date": group.date.max(), "model": name, "MAE_vol_points": group[name + " absolute error"].mean(), "RMSE_vol_points": np.sqrt(np.mean((group.y_vol_points - group[name + " prediction"]) ** 2))})
+period_results = pd.DataFrame(period_rows)
+assert period_results.groupby("period").n.nunique().eq(1).all()
+display(period_results.round(4))
+period_results.to_csv(OUT / "state_extension_timing_results.csv", index=False)
+timing["state_minus_congress_contribution_to_total_mae"] = timing.state_minus_congress_absolute_error / len(timing)
+influential = timing.loc[timing.state_minus_congress_absolute_error.abs().nlargest(5).index, ["date", "days_before_election", "period", "state_minus_congress_absolute_error", "state_minus_congress_contribution_to_total_mae"]]
+display(influential.round(5))
+timing.to_csv(OUT / "state_extension_timing_date_details.csv", index=False)
+assert np.isclose(timing.state_minus_congress_contribution_to_total_mae.sum(), s_results.loc["Ridge | congress_plus_states", "MAE_vol_points"] - s_results.loc["Ridge | congress", "MAE_vol_points"])
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.3))
+labels = ["Persistence", "Market Ridge", "Congress Ridge", "+ state Ridge"]
+positions = np.arange(len(labels)); width = .36
+for offset, period, color in [(-width/2, "31-63 days", "#245c85"), (width/2, "1-30 days", "#b36b31")]:
+    values = period_results.set_index(["period", "model"]).loc[[(period, name) for name in timing_models], "MAE_vol_points"].to_numpy()
+    axes[0].bar(positions + offset, values, width, label=period, color=color)
+axes[0].set_xticks(positions, labels, rotation=25, ha="right")
+axes[0].set_ylabel("MAE (volatility points)")
+axes[0].set_title("Performance by forecast period")
+axes[0].legend(title="Days before Election Day", fontsize=8, loc="lower left")
+axes[0].set_ylim(bottom=0)
+plot_dates = influential.sort_values("date")
+axes[1].bar(plot_dates.date.dt.strftime("%b %d"), plot_dates.state_minus_congress_absolute_error, color=np.where(plot_dates.state_minus_congress_absolute_error.gt(0), "#b36b31", "#245c85"))
+axes[1].axhline(0, color="#555555", linewidth=.8)
+axes[1].set_ylabel("State minus congressional absolute error\n(volatility points)")
+axes[1].set_title("Five largest absolute daily differences")
+fig.tight_layout()
+fig.savefig(FIG / "state_timing_and_influence.png", dpi=180, bbox_inches="tight")
+plt.show()
+print("Interpretation: the subgroup comparison and selected dates are descriptive, use the already-viewed test, and are not evidence of causality or out-of-cycle generalization.")
+"""
+timing_pos = next(i for i,c in enumerate(cells) if c.cell_type == "markdown" and c.source.startswith("## Part E:"))
+cells[timing_pos:timing_pos] = [nbf.v4.new_markdown_cell(dedent(timing_text).strip()), nbf.v4.new_code_cell(dedent(timing_code).strip())]
+cells[0].source += "\n\n**Secondary question:** How does forecast performance change as Election Day approaches, and are the overall results driven by a few particular days? See the exploratory timing and influential-dates section after the state comparison."
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python", "version": "3.10"}})
 path = ROOT / 'Final_Project_v2.ipynb'
 nbf.write(nb, path)
