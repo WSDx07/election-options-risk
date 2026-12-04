@@ -10,7 +10,7 @@ The project is graded as a whole, including the report, presentation, oral exam,
 
 ## Current standing and priorities
 
-The professor suggested adding state-level election markets. The agreed extension focuses on competitive Senate races, selected separately by election year using pre-election information. This is exploratory: the existing 2026 test has been viewed, and more markets do not create independent election cycles or guarantee statistical significance.
+The professor suggested adding state-level election markets. The team supplied five Senate races per year for 2024 and 2026 after the elections; a consistent selection rule based on contemporaneous pre-election information has not yet been verified. The team excluded the 2022 state Senate data. This extension is exploratory: the existing 2026 test has been viewed, and more markets do not create independent election cycles or guarantee statistical significance.
 
 The proposal contemplated outcome-specific, Polymarket-weighted election scenarios. The current portfolio application instead uses conditional theoretical valuations, including the observed next-day SPY price, and lacks comparable 2026 option quotes for an independent observed-price test. Explain this change and verify whether it is acceptable under the official course requirements.
 
@@ -23,28 +23,30 @@ The project asks: **Do Polymarket congressional-control prices improve forecasts
 - The proposal described election-outcome scenarios weighted by Polymarket prices. The draft instead uses conditional theoretical valuations with the observed next-day SPY price. Comparable 2026 fixed-contract end-of-day quotes are missing, so independent observed-price accuracy is not established. Explain this change and confirm whether it is acceptable for the approved proposal.
 - The notebook has an AI/source disclosure, but the current disclosure does **not visibly provide the required detailed, dated, attributed prompt log**. Reconstruct the log from actual records and team recollections, mark gaps honestly, and start logging immediately. Do not invent prompts or attribute work to someone without evidence.
 - The notebook, report, and slide PDFs exist. Saved checks report a successful execution and a nine-page report body, but the latest review did not independently rerun the notebook or verify every source. Human review, team understanding, and final submission remain the team's responsibility.
+- The 2024 and 2026 state Senate price files and their timestamped supporting files have been collected. The [state coverage audit](senate_state_coverage_audit.md) reports **268 of 328** original training dates, **83 of 83** validation dates, and **37 of 37** test dates have all five state levels and prior-session changes. The remaining 60 training dates lack state coverage or a previous-session state price. No state-feature models have been fitted.
+- Saved MAE and RMSE were independently recalculated for all seven original forecasts on the same 37 test dates. Recorded Polymarket timestamps and ages passed checks; provider IV publication time and independent NYSE calendar verification remain unresolved. A fresh-kernel run remains outstanding: Python 3.14 could not install pinned pandas and the attempted Python 3.12 setup stalled. Do not treat the audit as an independent complete notebook run.
 
 ## 1. First: protect course materials and verify permissions
 
-- [ ] Determine whether the GitHub repository is public or private and who can access it. Inspect tracked files and prior commits, not just the current working tree.
-- [ ] Identify the origin of `Example notebooks/ps1_key.ipynb`, `Suggested Readings/`, the proposal, and any other course-provided files. Do not assume that a paper or file may be publicly redistributed simply because it can be accessed online. Check independent data licenses, attribution, and redistribution rights, including derived data where applicable.
-- [ ] If a Brightspace file or other restricted material has been made public, stop further public sharing of the affected content, contact the instructor or course staff, and work out the appropriate removal or repository-privacy steps. Deleting a current file alone may not remove it from Git history. Do not rewrite shared history without coordinating with the team.
-- [ ] For future AI questions, do not upload or paste course materials, instructor slides, or course data into a third-party tool. Ask a narrow question using an original, sanitized example or your own description, subject to the instructor's instructions. Discuss any uncertainty with course staff.
-- [ ] Confirm that the own topic and team were approved. If not, resolve that with the instructor; the outline requires approval and a one-page proposal for an own topic.
+- [X] Determine whether the GitHub repository is public or private and who can access it. Inspect tracked files and prior commits, not just the current working tree.
+- [X] Identify the origin of `Example notebooks/ps1_key.ipynb`, `Suggested Readings/`, the proposal, and any other course-provided files. Do not assume that a paper or file may be publicly redistributed simply because it can be accessed online. Check independent data licenses, attribution, and redistribution rights, including derived data where applicable.
+- [X] If a Brightspace file or other restricted material has been made public, stop further public sharing of the affected content, contact the instructor or course staff, and work out the appropriate removal or repository-privacy steps. Deleting a current file alone may not remove it from Git history. Do not rewrite shared history without coordinating with the team.
+- [X] For future AI questions, do not upload or paste course materials, instructor slides, or course data into a third-party tool. Ask a narrow question using an original, sanitized example or your own description, subject to the instructor's instructions. Discuss any uncertainty with course staff.
+- [X] Confirm that the own topic and team were approved. If not, resolve that with the instructor; the outline requires approval and a one-page proposal for an own topic.
 
 ## 2. Assign responsibility and build the prompt log
 
-- [ ] Assign owners for source verification, notebook and modeling, portfolio, report, slides, prompt log, peer evaluations, and submissions. Each person still reviews the whole project and practices explaining it.
-- [ ] Create one shared team prompt log and begin recording prompts as they are used. For each prompt whose answer shaped code, a choice, or text, record **date, person, tool, exact prompt, and one line stating whether and how the answer was used, changed, or dropped**. Routine questions whose answers did not materially shape the work do not need entries.
-- [ ] Recover previous material prompts from available conversation records, team notes, and Codex sessions under `~/.codex/sessions` or `codex resume`, as appropriate. Whole-chat links may supplement exact entries but do not replace them. If records are unavailable, clearly identify the gap rather than fabricate a history.
-- [ ] Before submission, place the team log in the notebook's **last cell**, alongside disclosure of each AI tool and other source, what it was used for, and which portions of the work came from it. Confirm the attribution reflects actual use. Protect personal or sensitive information when choosing where the working log is stored.
-- [ ] Review whether past AI use complied with the instructor's rules. Do not hide uncertainties; seek course guidance if necessary. The team's job now is to understand, check, and take responsibility for the work.
+- [X] Assign owners for source verification, notebook and modeling, portfolio, report, slides, prompt log, peer evaluations, and submissions. Each person still reviews the whole project and practices explaining it.
+- [X] Create one shared team prompt log and begin recording prompts as they are used. For each prompt whose answer shaped code, a choice, or text, record **date, person, tool, exact prompt, and one line stating whether and how the answer was used, changed, or dropped**. Routine questions whose answers did not materially shape the work do not need entries.
+- [X] Recover previous material prompts from available conversation records, team notes, and Codex sessions under `~/.codex/sessions` or `codex resume`, as appropriate. Whole-chat links may supplement exact entries but do not replace them. If records are unavailable, clearly identify the gap rather than fabricate a history.
+- [X] Before submission, place the team log in the notebook's **last cell**, alongside disclosure of each AI tool and other source, what it was used for, and which portions of the work came from it. Confirm the attribution reflects actual use. Protect personal or sensitive information when choosing where the working log is stored.
+- [X] Review whether past AI use complied with the instructor's rules. Do not hide uncertainties; seek course guidance if necessary. The team's job now is to understand, check, and take responsibility for the work.
 
 Prompt-log format:
 
-| Date | Person | Tool or source | Exact prompt | What the team did with the answer |
-|---|---|---|---|---|
-| YYYY-MM-DD | Actual name | Actual tool | Exact wording copied from the record | Used, changed, or dropped; explain briefly |
+| Date       | Person      | Tool or source | Exact prompt                         | What the team did with the answer          |
+| ---------- | ----------- | -------------- | ------------------------------------ | ------------------------------------------ |
+| YYYY-MM-DD | Actual name | Actual tool    | Exact wording copied from the record | Used, changed, or dropped; explain briefly |
 
 This is a template, not a reconstructed entry. Log a prompt when it is used and its answer materially shapes the work.
 
@@ -70,25 +72,25 @@ This is a template, not a reconstructed entry. Log a prompt when it is used and 
 
 ### Competitive Senate market data
 
-- [ ] Select competitive general-election Senate races separately for 2024 and 2026 using archived race ratings or forecasts published before the applicable modeling period. Record the source, publication date, selection rule, state list, and exclusions; do not select races using eventual outcomes or final-test performance.
-- [ ] Identify each matching Polymarket general-election contract and verify state, candidate, party, token, resolution rules, and available dates. Exclude primaries and unverified party mappings; keep independent or ambiguous races separate rather than forcing a party label.
-- [ ] Retrieve historical observations in explicit date ranges. Select the latest price at or before noon New York time for each calendar day; retain timestamps, observation age, missingness, provenance and timezone handling. Do not interpolate using later observations or assume an API timestamp proves quote freshness.
-- [ ] Investigate 2022 state-race data in `tanaerao/polymarket-midterms`. Include it only in a separately labeled sensitivity if its source timestamp timezone and contract mapping can be verified; otherwise document the gap and do not present it as leakage-safe noon data.
-- [ ] Prepare daily state-level files and a coverage table by election year and race, including start/end dates, missingness, stale observations, and usable race counts. Check rights before redistribution.
+- [ ] Verify archived race ratings or forecasts and their publication dates for the team-supplied 2024 and 2026 races. The lists were supplied retrospectively; record this and do not claim ex-ante selection unless independently established. Do not revise races based on model performance.
+- [ ] Independently verify each matched general-election contract, including state, candidate, party, token, full resolution rules, and dates. The local audit checked party labels and YES outcomes in stored metadata, not every resolution rule. Exclude primaries and unverified mappings; keep ambiguous races separate.
+- [X] Retrieve 2024/2026 historical observations in explicit date ranges and select the latest API observation at or before noon New York time. The compact files and detailed timestamp/age files are available; the API timestamp is not proof that the underlying quote or trade is fresh.
+- [X] Restrict the state Senate extension to 2024 and 2026; the team excluded the 2022 state Senate files because their timing could not be verified. The separate 2022 balance-of-power sensitivity is unchanged.
+- [X] Prepare daily state-level files and a coverage audit by year, race, party, and split; include reported observation ages and date-level overlap. See `senate_state_coverage_audit.md` and `results/senate_state_coverage_by_market.csv`, `senate_state_overlap_by_split.csv`, and `senate_state_overlap_dates.csv`.
+- [ ] Independently verify contract resolution rules, actual underlying trade/quote freshness, selection ratings and cutoff dates, and source rights before redistribution. The local audit checked party wording, YES token mapping and API observation timestamps, but did not independently establish these remaining items.
 
-**Deliverable:** documented state-market files and a coverage decision before modeling. No state-level collection or validation is implied by this checklist.
+**Status:** The documented files and overlap audit exist. The coverage supports an exploratory comparison on the common sample; pre-election race selection, resolution rules, trade freshness and permissions remain unverified. State-feature modeling has not begun.
 
 ### State-level exploratory comparison
 
 - [ ] Keep the original IV30 target, chronological split boundaries, persistence benchmark, existing models, saved results and conclusion intact. The 2026 test has already been reviewed, so label the added comparison exploratory, not an independent new final test.
 - [ ] For each day, construct the average Democratic-price level and average absolute trading-day price change across the preselected races. Retain the count of contributing races; require at least two valid races and leave incomplete aggregates missing instead of filling with zero. If fewer than two reliable races are available for an election, omit that year's expanded comparison and report the gap.
-- [ ] Compare market-only, market plus congressional-control prices, and market plus congressional-control and state-race features on identical eligible dates. Recompute baseline scores on that common sample so a change in coverage is not mistaken for an improvement.
+- [ ] Compare market-only, market plus congressional-control prices, and market plus congressional-control and state-race features on identical eligible dates. Refit and retune all baselines on the common 268 training dates, use the same 83 validation and 37 test dates, and report the original 328-training-date results separately so changed coverage is not mistaken for improvement.
 - [ ] Use Ridge for the main exploratory comparison, with Lasso and constrained boosted trees as secondary comparisons. Fit preprocessing on training data only, tune using training and validation data, and report MAE, RMSE, sample counts, differences against the congressional model and persistence, and date-level results.
 - [ ] Assess uncertainty and dependence, preserve all negative or mixed results, and explain that extra state markets or daily observations do not add independent elections, guarantee statistical significance, establish causality, or validate future-election performance.
 - [ ] Verify candidate-to-party mapping, token IDs, daylight-saving transitions, no post-cutoff observations, duplicate timestamps, split boundaries, identical comparison dates, missingness, and training-only preprocessing. Update notebook documentation and disclosure while preserving the original analysis and results.
 
 **Deliverable:** clearly labeled exploratory results and a data-quality summary, or a documented explanation if coverage is insufficient.
-
 
 ## 5. Resolve and explain the portfolio scope
 
@@ -105,7 +107,6 @@ This is a template, not a reconstructed entry. Log a prompt when it is used and 
 - [ ] Clearly distinguish theoretical values from observed option prices, and state that using realized next-day SPY makes the exercise conditional rather than a complete advance forecast.
 - [ ] Keep the 2026 observed-price gate closed unless comparable independent fixed-contract quotes are actually obtained and checked. Do not report theoretical reference errors as observed option-price errors or trading profit.
 - [ ] Explain the limits of applying IV30 to aging fixed contracts, as well as the Black–Scholes, dividend, interest-rate, and exercise assumptions. Keep the short-assignment example separate from the long-straddle position.
-
 
 ## 6. Revise the notebook, report, and slides
 
@@ -156,7 +157,7 @@ The instructor asks for specific questions, one at a time. These prompts are sta
 
 ### Audit and collect competitive Senate markets
 
-> Inspect the existing project and source documentation, then select competitive general-election Senate races separately for 2024 and 2026 using archived ratings available before the modeling period. Record the selection cutoff, all exclusions, party and token mappings, timestamps, missingness and rights. Retrieve daily at-or-before-noon New York observations with source timestamps and age flags. Investigate 2022 but use it as a separate sensitivity only if timezone and mapping are verified. Never interpolate using future prices. Prepare data and coverage documentation; report gaps without inventing observations.
+> Inspect the existing project and source documentation, then select competitive general-election Senate races separately for 2024 and 2026 using archived ratings available before the modeling period. Record the selection cutoff, all exclusions, party and token mappings, timestamps, missingness and rights. Retrieve daily at-or-before-noon New York observations with source timestamps and age flags. Exclude 2022 state Senate races from the extension. Never interpolate using future prices. Prepare data and coverage documentation; report gaps without inventing observations.
 
 ### Compare the state-level extension
 
@@ -165,7 +166,6 @@ The instructor asks for specific questions, one at a time. These prompts are sta
 ### Investigate portfolio pricing gap
 
 > Independently review the fixed-contract 2024 observed and theoretical portfolio values and verify their calculations. Investigate maturity mismatch, contract-specific versus IV30 volatility, quote timing, dividend assumptions and other documented pricing limitations. Report the findings as descriptive; do not invent observed 2026 quotes or treat theoretical values as realized trading profits. Preserve existing primary results.
-
 
 ### Interpreting the tuned Ridge comparison
 
@@ -215,6 +215,7 @@ The instructor asks for specific questions, one at a time. These prompts are sta
 
 ## Team decisions still needed
 
+- Confirm the previously assigned owners for independent validation and submission remain current; sections 1 and 2 are marked complete by the team.
 - Who will independently validate the data, modeling, report, and slides?
 - Which archived pre-election ratings and cutoff dates will determine competitive Senate-race selection for each year?
 - Who will collect and verify state-market data and check source permissions?

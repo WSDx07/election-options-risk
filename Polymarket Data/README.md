@@ -1,4 +1,4 @@
-﻿# Polymarket election probabilities
+# Polymarket election probabilities
 
 These files contain daily Polymarket prices for U.S. election balance-of-power outcomes, expressed as percentages, for the FIN-690ML project. They can be matched by date to SPY options and underlying price data for exploratory analysis.
 
@@ -38,3 +38,7 @@ See each year’s notes in `Supporting Files` for coverage and additional caveat
 ## Provisional 2022 data
 
 `polymarket_2022_daily_probabilities_noon_PROVISIONAL.csv` estimates daily 2022 congressional-control prices from the [tanaerao/polymarket-midterms](https://github.com/tanaerao/polymarket-midterms) trade dataset. The source timestamps have **no documented timezone**; noon is calculated assuming UTC, so timing is unverified. The Republican sweep is an estimated residual, not a directly observed market price. The file uses individual trades, unlike the other years' API price series. See `Supporting Files/polymarket_2022_data_notes.md` and the detailed estimates before use; treat the data as provisional and verify source sharing rights.
+
+## State Senate markets
+
+Daily files for the team's selected 2024 and 2026 state Senate races contain Democratic-win and Republican-win market prices, with source timestamps and observation ages. The team has excluded 2022 state Senate data. See `Supporting Files/senate_states_data_notes.md` before use; the state list was supplied retrospectively and is not yet verified as a pre-election selection rule.

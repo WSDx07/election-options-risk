@@ -1,0 +1,5 @@
+split,existing_eligible_dates,senate_row_matched,two_state_levels_and_changes,all_five_levels_and_changes,first_date,last_date
+train,328,269,268,268,2024-04-26,2026-04-29
+validation,83,83,83,83,2026-05-01,2026-08-28
+test,37,37,37,37,2026-09-01,2026-11-02
+boundary_excluded,2,2,2,2,2026-04-30,2026-08-31
