@@ -206,11 +206,7 @@ saved alongside the project. Checks cover duplicate keys, calendar successors, l
 split purges, common model dates, fixed contract IDs, budget reconciliation, put-call parity,
 a known Black-Scholes price and finite-difference vega. These checks do not audit vendor accuracy.
 
-OpenAI Codex assisted with data inspection and source retrieval, implementation, execution,
-interpretation and drafting. The team must independently review this work, confirm its full
-roster, complete private peer evaluations and rehearse. Problem Set 1 was available as a
-structural reference; Problem Sets 2 and 3 were not present. Submission and team verification
-have not been performed by this workflow.
+OpenAI Codex assisted with analysis and drafting; the team must independently review the work and complete its dated prompt log.
 
 ## References
 

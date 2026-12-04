@@ -4,7 +4,7 @@ from textwrap import dedent
 from html import escape
 import importlib.util, json
 import pandas as pd
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether, Image
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
@@ -28,6 +28,7 @@ for heading, text in base.REPORT_SECTIONS:
     if heading == 'Question and decision': text += '\n\nAn exploratory extension asks whether state Senate prices add information beyond broad congressional-control prices.'
     if heading == 'Conditional theoretical portfolio application': text += '\n\nThe approved proposal contemplated election-outcome scenarios weighted by market prices; this illustration instead uses the observed next-day SPY price and does not estimate outcome-specific shocks. Instructor acceptance of the revised scope remains unconfirmed.'
     if heading == 'Interpretation, limits, and reproducibility':
+        text=text.split('\n\nOpenAI Codex assisted')[0] + '\n\nOpenAI Codex assisted with analysis and drafting; the team must independently review the work and complete its dated prompt log.'
         text=text.replace('Final_Project.ipynb contains', 'Final_Project_v2.ipynb contains').replace('It runs\ntop to bottom with local frozen inputs and a fixed seed.', 'It was executed with local inputs and a fixed seed; its IV input hash does not match the saved manifest and needs investigation.')
     sections.append((heading,text))
     if heading == 'Forecast findings': sections.append(('Exploratory state Senate comparison',extra))
@@ -47,26 +48,51 @@ body=ParagraphStyle('body',fontName='Helvetica',fontSize=12,leading=15,spaceAfte
 head=ParagraphStyle('head',fontName='Helvetica-Bold',fontSize=14,leading=17,spaceBefore=8,spaceAfter=7,keepWithNext=True,textColor=colors.HexColor('#183B56'))
 title=ParagraphStyle('title',fontName='Helvetica-Bold',fontSize=18,leading=22,spaceAfter=12,textColor=colors.HexColor('#183B56'))
 small=ParagraphStyle('cell',fontName='Helvetica',fontSize=12,leading=14)
+caption=ParagraphStyle('caption',fontName='Helvetica',fontSize=10.5,leading=13,spaceBefore=4,spaceAfter=10,textColor=colors.HexColor('#425466'))
+def figure(name, width, height, text):
+    return KeepTogether([Image(str(ROOT/'project_work/results_v2/figures'/name),width=width,height=height),Paragraph(escape(text),caption)])
 story=[Paragraph('Election expectations and SPY options risk - v2',title),Paragraph('Draft for team review',body)]
 for h,t in sections:
-    story.append(Paragraph(escape(h),head))
-    for para in t.split('\n\n'): story.append(KeepTogether([Paragraph(escape(' '.join(para.split())),body)]))
+    paragraphs = t.split('\n\n')
+    story.append(KeepTogether([Paragraph(escape(h),head), Paragraph(escape(' '.join(paragraphs[0].split())),body)]))
+    for para in paragraphs[1:]: story.append(KeepTogether([Paragraph(escape(' '.join(para.split())),body)]))
+    if h=='Data and consequential cleaning choices':
+        story.append(figure('data_overview.png',445,260,'Figure 1. SPY implied and historical volatility and raw congressional-control prices by election window. Source: v2 notebook, original primary data.'))
     if h=='Forecast findings':
         original_rows = [['Original forecast', 'MAE', 'RMSE', 'n']]
         for _, row in base.TEST.iterrows():
             original_rows.append([str(row['model']).replace(' | plus_polymarket',' + Polymarket').replace(' | market',' market'), f"{row['MAE_vol_points']:.4f}", f"{row['RMSE_vol_points']:.4f}", str(int(row['n']))])
         original_table = Table([[Paragraph(escape(v),small) for v in line] for line in original_rows], colWidths=[265,70,70,40], repeatRows=1)
         original_table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#EFF3F6')),('GRID',(0,0),(-1,-1),.3,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
-        story.append(KeepTogether([original_table,Spacer(1,8)]))
+        story.append(KeepTogether([original_table,Paragraph('Table 1. Original forecast results on 37 test dates; models use 328 training rows. Source: original final_test_results.csv.',caption)]))
     if h=='Exploratory state Senate comparison':
         data=[['Matched-sample model','MAE','RMSE','n']]+[[label,f"{r.loc[key,'MAE_vol_points']:.4f}",f"{r.loc[key,'RMSE_vol_points']:.4f}",str(int(r.loc[key,'n']))] for label,key in rows]
         table=Table([[Paragraph(escape(v),small) for v in line] for line in data],colWidths=[270,65,65,45],repeatRows=1)
         table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#EFF3F6')),('GRID',(0,0),(-1,-1),.3,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)]))
-        story.append(KeepTogether([table,Spacer(1,8)]))
+        story.append(KeepTogether([table,Paragraph('Table 2. Matched-sample extension; all models use 268 training rows and 37 test dates. MAE and RMSE are volatility points.',caption)]))
+        story.append(figure('state_paired_errors.png',445,145,'Figure 2. Paired absolute forecast errors on the 37 common test dates. Positive values favor the congressional-only model. Gaps represent dates outside the eligible test sample. Source: state_extension_test_predictions.csv.'))
+    if h=='Diagnostics and sensitivity':
+        story.append(figure('forecast_diagnostics.png',445,283,'Figure 3. Original primary forecasts and cumulative squared-error gain relative to persistence. Higher cumulative gain indicates lower cumulative squared error. Connected observations can span excluded dates. Source: v2 notebook.'))
+        sens=base.SENS[['exercise','model','MAE_vol_points','n']].copy()
+        sens['exercise']=sens['exercise'].replace({'flag_0_only':'Strict flags','add_provisional_2022_training':'Add 2022'})
+        sens['model']=sens['model'].map(base.nice_model)
+        sv=[['Sensitivity','Ridge forecast','MAE','n']]+[[str(row.exercise),str(row.model),f'{row.MAE_vol_points:.4f}',str(row.n)] for row in sens.itertuples()]
+        st=Table([[Paragraph(escape(str(v)),small) for v in row] for row in sv],colWidths=[100,215,85,45],repeatRows=1)
+        st.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#EFF3F6')),('GRID',(0,0),(-1,-1),.3,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
+        story.append(KeepTogether([st,Paragraph('Table 3. Original-study sensitivities, not tests of state features. Source: sensitivity_results.csv.',caption)]))
+    if h=='Fixed portfolio and observed history':
+        positions=base.POSITIONS.groupby('event_year').first().reset_index()
+        pv=[['Event','Entry','Strike','Expiry','Pairs','Cash']]+[[str(int(row.event_year)),str(row.entry_date),str(int(row.strike)),str(row.expiration),str(int(row.quantity)),f'${row.cash_usd:.0f}'] for row in positions.itertuples()]
+        pt=Table([[Paragraph(escape(str(v)),small) for v in row] for row in pv],colWidths=[51,92,61,92,65,84],repeatRows=1)
+        pt.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#EFF3F6')),('GRID',(0,0),(-1,-1),.3,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
+        story.append(KeepTogether([pt,Paragraph('Table 4. Fixed hypothetical positions selected before fitting. Source: portfolio_positions.csv.',caption)]))
+        story.append(figure('fixed_portfolio_history.png',445,137,'Figure 4. Fixed-contract values: observed midpoints and IV30-based theory in 2022 and 2024, and theory plus only the entry trade in 2026. These are descriptive, not an independent 2026 price test. Source: v2 notebook.'))
+    if h=='Conditional theoretical portfolio application':
+        story.append(figure('conditional_portfolio.png',445,178,'Figure 5. Conditional theoretical portfolio valuation. All methods use the observed next-day SPY price; the reference is theoretical rather than an independently observed option quote. Source: v2 notebook.'))
 story.extend([PageBreak(),Paragraph('References',head)])
 for a,b,url in refs: story.append(Paragraph(escape(a+'. '+b+(' '+url if url else '')),body))
 def footer(canvas,doc):
     canvas.setFont('Helvetica',9);canvas.drawRightString(540,35,str(doc.page))
 path=ROOT/'output/pdf/Election_Options_Report_v2.pdf'
-SimpleDocTemplate(str(path),leftMargin=72,rightMargin=72,topMargin=72,bottomMargin=60).build(story,onFirstPage=footer,onLaterPages=footer)
+SimpleDocTemplate(str(path),leftMargin=72,rightMargin=72,topMargin=72,bottomMargin=72).build(story,onFirstPage=footer,onLaterPages=footer)
 print(path)
