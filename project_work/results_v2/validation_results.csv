@@ -5,4 +5,4 @@ Ridge | plus_polymarket,0.7188186104150401,0.9707014160393769,83,"{""alpha"": 10
 Lasso | market,0.7135466122378524,0.9629477578657477,83,"{""alpha"": 0.1}"
 Lasso | plus_polymarket,0.7135466122378524,0.9629477578657477,83,"{""alpha"": 0.1}"
 Boosted trees | market,0.7204131086369504,0.946868692702427,83,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.03}"
-Boosted trees | plus_polymarket,0.7332608509756771,0.964217429750298,83,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}"
+Boosted trees | plus_polymarket,0.733260850975677,0.964217429750298,83,"{""n_estimators"": 100, ""max_depth"": 1, ""learning_rate"": 0.03}"

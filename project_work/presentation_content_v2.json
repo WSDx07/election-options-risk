@@ -329,11 +329,11 @@
     "body": [
       "State features do not improve Ridge MAE in this exploratory test",
       "The 2026 test was viewed and the race list was retrospective",
-      "Investigate the IV source-hash mismatch and verify data rights",
+      "Independently verify contract rules and data rights",
       "Keep conditional valuations separate from observed-price accuracy"
     ],
     "seconds": 33,
-    "notes": "Close by answering the original decision: the current evidence supports further research, not a dependable trading advantage. AI assisted implementation and drafting. The team must independently check results, confirm names, complete private evaluations and rehearse. IV input hash differs from the recorded manifest despite matching overlapping values. Contract resolution rules and trade freshness remain unverified.",
+    "notes": "Close by answering the original decision: the current evidence supports further research, not a dependable trading advantage. AI assisted implementation and drafting. The team must independently check results, confirm names, complete private evaluations and rehearse. The IV input matches the recorded manifest hash after CRLF conversion. A clean run used Python 3.12 and the pinned direct dependencies. Contract resolution rules and trade freshness remain unverified.",
     "source": "Final_Project.ipynb findings, limits, and final AI/source disclosure"
   }
 ]

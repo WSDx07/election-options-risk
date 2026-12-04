@@ -1,7 +1,7 @@
 {
-  "mean_MAE_difference_vol_points": -0.03978855758199514,
+  "mean_MAE_difference_vol_points": -0.03978855758199515,
   "descriptive_block_interval_low": -0.06952527134008459,
-  "descriptive_block_interval_high": 0.018201530810766513,
+  "descriptive_block_interval_high": 0.01820153081076652,
   "block_length_sessions": 5,
   "available_contiguous_blocks": 29
 }

@@ -1,15 +1,15 @@
 {
   "versions": {
-    "numpy": "2.2.6",
-    "pandas": "2.3.3",
-    "matplotlib": "3.10.9",
-    "scipy": "1.15.3",
-    "scikit-learn": "1.7.2",
-    "pandas_market_calendars": "5.7.0",
-    "exchange-calendars": "4.13.4",
+    "numpy": "2.4.2",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "pandas_market_calendars": "4.6.1",
+    "exchange-calendars": "4.6",
     "nbformat": "5.10.4",
-    "nbclient": "0.11.0",
-    "python": "3.10.4"
+    "nbclient": "0.10.4",
+    "python": "3.12.14"
   },
   "input_sha256": {
     "SPY Options Data/spy_provider_iv30_history_2021_2026.csv": "ca4e4d4dab2b03982737d9654c6965b4ecf76f32a52765f5022ba4fd50fc5e91",
@@ -19,10 +19,16 @@
     "Polymarket Data/polymarket_2022_daily_probabilities_noon_PROVISIONAL.csv": "acc6cd508a904f8d1a82c6e3d39e10905e724a4e68dc8a3bd1f293f2d7adb871",
     "Polymarket Data/polymarket_2024_daily_probabilities_noon.csv": "436c48fdf62138499d2fec2b5a5ff81ff2ea846e3fe111231940a204612da488",
     "Polymarket Data/polymarket_2026_daily_probabilities_noon.csv": "59b5329a2b810efc424dcf443f41bb84cab4867034fe3a8af5502123c0ed06d3",
-    "Polymarket Data/polymarket_2028_daily_probabilities_noon.csv": "54686d3db901827d2d05694d1d48722c21d1cfc4e8a17cd3511caed87942912a"
+    "Polymarket Data/polymarket_2028_daily_probabilities_noon.csv": "54686d3db901827d2d05694d1d48722c21d1cfc4e8a17cd3511caed87942912a",
+    "Polymarket Data/polymarket_2024_senate_states_noon.csv": "5ff5480ae0f86f3815ed874331136f438f40c5d15f04b9b24275ddb1fa695342",
+    "Polymarket Data/polymarket_2026_senate_states_noon.csv": "610cb81b9cf33c26fb1fa9fbc3166ddec8f0a0530852cba4ce35e90dd58d14a1",
+    "Polymarket Data/Supporting Files/polymarket_2024_senate_states_noon_detailed.csv": "e489db6d4a359b89e123ecd2c84a1920972e50a481d4594d81ce3f1e4cbcf1d4",
+    "Polymarket Data/Supporting Files/polymarket_2026_senate_states_noon_detailed.csv": "c094e7b33382bea92f8a3fa427f28ed1f1b583f75b6d3058982663b9ad5470a4"
   },
   "specification_sha256": "866bae69b54a5943bc762f5f510b790515be910f27ec1674adac6277dc8ada42",
   "random_seed": 690,
   "checks_passed": true,
-  "source_manifest_hash_match": false
+  "source_manifest_hash_match": true,
+  "source_manifest_exact_bytes_match": false,
+  "source_manifest_crlf_sha256": "4c8e89c03cd81ee469e8e28198c129c7f254aeafd5fe6470334abc6cc92ba09d"
 }

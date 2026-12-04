@@ -2,6 +2,7 @@
 from pathlib import Path
 from textwrap import dedent
 import importlib.util
+import os
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,18 +11,21 @@ original = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(original)
 cells = original.cells
 for c in cells:
+    if c.cell_type == 'code':
+        c.source = c.source.replace('*sorted(POLY.glob("*daily_probabilities*.csv"))]', '*sorted(POLY.glob("*daily_probabilities*.csv")),\n                         *sorted(POLY.glob("polymarket_*_senate_states_noon.csv")),\n                         *sorted((POLY/"Supporting Files").glob("polymarket_*_senate_states_noon_detailed.csv"))]')
     if c.cell_type == 'code' and 'OUT = ROOT / "project_work" / "results"' in c.source:
         c.source = c.source.replace('OUT = ROOT / "project_work" / "results"', 'OUT = ROOT / "project_work" / "results_v2"')
     if c.cell_type == 'code':
-        c.source = c.source.replace('assert source_hash == manifest["sources"][0]["local_sha256"]', 'if source_hash != manifest["sources"][0]["local_sha256"]:\n    warnings.warn("IV history hash differs from saved manifest; investigate provenance before submission. Overlap value checks passed.")')
+        c.source = c.source.replace('assert source_hash == manifest["sources"][0]["local_sha256"]', 'iv_bytes = (SPY / "spy_provider_iv30_history_2021_2026.csv").read_bytes()\nassert b"\\r" not in iv_bytes.replace(b"\\r\\n", b"")  # reject unsupported mixed CR-only endings\niv_crlf_hash = hashlib.sha256(iv_bytes.replace(b"\\r\\n", b"\\n").replace(b"\\n", b"\\r\\n")).hexdigest()\nsource_manifest_match = source_hash == manifest["sources"][0]["local_sha256"] or iv_crlf_hash == manifest["sources"][0]["local_sha256"]\nassert source_manifest_match, "IV history differs from the recorded manifest even after line-ending normalization"\nprint("IV history matches manifest:", "exact bytes" if source_hash == manifest["sources"][0]["local_sha256"] else "after CRLF line-ending conversion")')
     if c.cell_type == 'code':
-        c.source = c.source.replace('"checks_passed":True', '"checks_passed":True,"source_manifest_hash_match": source_hash == manifest["sources"][0]["local_sha256"]')
-        c.source = c.source.replace('All notebook checks passed. Tables and figures saved to:', 'Computational assertions passed; source manifest hash mismatch remains unresolved. Tables and figures saved to:')
+        c.source = c.source.replace('"checks_passed":True', '"checks_passed":True,"source_manifest_hash_match": source_manifest_match,"source_manifest_exact_bytes_match": source_hash == manifest["sources"][0]["local_sha256"],"source_manifest_crlf_sha256": iv_crlf_hash')
+        c.source = c.source.replace('All notebook checks passed. Tables and figures saved to:', 'Computational assertions passed, including line-ending-aware manifest verification. Tables and figures saved to:')
     if c.cell_type == 'markdown' and c.source.startswith('## AI and sources disclosure'):
         c.source += "\n\n**v2 state extension:** Local Polymarket Senate price files, detailed observation timestamps and metadata are described in `Polymarket Data/Supporting Files/senate_states_data_notes.md`. Race selection was retrospective; contract resolution, underlying trade freshness and rights remain to be independently verified. Codex created the v2 extension and report. The team must complete the dated, attributed prompt log from actual records; no attribution is inferred here."
     if c.cell_type == 'markdown':
         c.source = c.source.replace('Cells regenerate tables and figures in `project_work/results/`.', 'Cells regenerate tables and figures in `project_work/results_v2/`; the original results are preserved.')
-        c.source = c.source.replace('source-overlap reconciliation and hashes;', 'source-overlap reconciliation; the IV history hash differs from the saved manifest and needs investigation;').replace('a fresh-kernel top-to-bottom execution.', 'a fresh-kernel top-to-bottom execution when this notebook is successfully run.')
+        c.source = c.source.replace('source-overlap reconciliation and hashes;', 'source-overlap reconciliation and line-ending-aware source hash check;').replace('a fresh-kernel top-to-bottom execution.', 'a fresh-kernel top-to-bottom execution when this notebook is successfully run.')
+cells[0].source = cells[0].source.replace('Install `requirements.txt`,', 'Use Python 3.12 with `requirements.txt`; see `project_work/v2_reproducibility.md` for the verified clean run. Then')
 cells[0].source = cells[0].source.replace('# Election expectations, SPY options, and portfolio risk', '# Election expectations, SPY options, and portfolio risk - v2') + '\n\n**v2 extension:** The state-market comparison below is exploratory: the 2026 test was previously viewed and races were supplied retrospectively. Original results are retained for comparison.'
 text = '''
 ## Exploratory extension: competitive Senate markets
@@ -193,7 +197,7 @@ nbf.write(nb, path)
 if __name__ == '__main__':
     from nbclient import NotebookClient
     try:
-        NotebookClient(nb, timeout=300, kernel_name='python3', resources={'metadata': {'path': str(ROOT)}}).execute()
+        NotebookClient(nb, timeout=300, kernel_name=os.environ.get('V2_KERNEL_NAME', 'python3'), resources={'metadata': {'path': str(ROOT)}}).execute()
     finally:
         nbf.write(nb, path)
     print('Saved and executed', path)
