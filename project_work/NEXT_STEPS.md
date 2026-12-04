@@ -1,37 +1,74 @@
-# Final project: next steps and Codex prompts
+# Final project: review and next steps
 
-This document turns the first-draft review into a practical plan for completing the notebook, report, and presentation. It is a team working document, not a claim that the listed work has been completed.
+Working plan for FIN 43800 / FIN 69000, Fall 2026. Based on the instructor's project outline supplied by the team, the proposal, and the current repository drafts. Checkboxes describe work to do; they do not assert that anyone has already completed it.
 
-## Current assessment
+## What the instructor is grading
 
-The project is feasible as an **exploratory forecasting case study**. The central question is whether congressional-control prices add information for forecasting next-session SPY 30-day implied-volatility changes. The available evidence does not establish a dependable forecasting advantage across elections.
+The project is graded as a whole, including the report, presentation, oral exam, and proposal for an approved own topic. The instructor emphasizes **judgment**: a fair later-period test, a justified benchmark, an explanation of what machine learning can teach beyond that benchmark, consequential choices, surprises, and limits. A careful tie with a benchmark can be a strong project. Trees are not required. Every team member must be able to explain every submitted line and choice.
 
-On 37 final-test dates within the 2026 election cycle, Ridge with Polymarket features had MAE of 0.6823 volatility points, compared with 0.7220 for market-only Ridge and 0.6840 for persistence. The 5.51% improvement against market-only Ridge is much larger than the 0.25% improvement against persistence. The descriptive paired block interval includes zero, and the test covers only part of one election cycle. These results warrant a cautious conclusion; they do not prove that a larger sample would reveal an effect.
+**Important restrictions:** Brightspace files must stay in the course and must not be posted publicly. Do not upload course materials, the instructor's slides, or course data to a third-party AI tool. Check the terms for independently obtained data. The instructor encourages AI help for specific questions, one at a time, and requires a prompt log and disclosure. Team members are responsible for their own understanding and final work.
+
+## Current standing and priorities
 
 The professor suggested adding state-level election markets. The agreed extension focuses on competitive Senate races, selected separately by election year using pre-election information. This is exploratory: the existing 2026 test has been viewed, and more markets do not create independent election cycles or guarantee statistical significance.
 
 The proposal contemplated outcome-specific, Polymarket-weighted election scenarios. The current portfolio application instead uses conditional theoretical valuations, including the observed next-day SPY price, and lacks comparable 2026 option quotes for an independent observed-price test. Explain this change and verify whether it is acceptable under the official course requirements.
 
-## Suggested order of work
+The project asks: **Do Polymarket congressional-control prices improve forecasts of the next trading day's change in SPY 30-day implied volatility?** The practical decision is whether these prices add enough predictive information to justify using them in a volatility forecast and an illustrative options-valuation application.
 
-### 1. Confirm requirements and scope
+- The saved primary design has 328 training, 83 validation, and 37 final-test observations. It uses 2024 and 2026 data, with a test on later dates **within the 2026 cycle**, not an unseen election. The design is retrospective, not a prospective preregistration.
+- Test MAE is 0.7220 volatility points for market-only Ridge, 0.6823 for Ridge with Polymarket, and 0.6840 for persistence. The Polymarket Ridge MAE is 5.51% lower than market-only Ridge, but only 0.25% lower than persistence. The descriptive paired block interval spans zero. These are exploratory findings, not evidence of a dependable cross-election advantage or proof of no effect.
+- The two Ridge versions chose different validation penalties: 100 for market-only and 1,000 with Polymarket. The primary comparison therefore evaluates separately tuned pipelines; it is not a causal estimate or a controlled single-penalty effect of the extra inputs.
+- The notebook already exports fitted Ridge coefficients, reports Lasso and boosted-tree comparisons, and includes date-level errors. The project needs a clearer explanation of **what these analyses reveal about the question**, including what cannot be learned reliably. Coefficients are conditional, shrinkage-dependent associations, not causal effects.
+- The proposal described election-outcome scenarios weighted by Polymarket prices. The draft instead uses conditional theoretical valuations with the observed next-day SPY price. Comparable 2026 fixed-contract end-of-day quotes are missing, so independent observed-price accuracy is not established. Explain this change and confirm whether it is acceptable for the approved proposal.
+- The notebook has an AI/source disclosure, but the current disclosure does **not visibly provide the required detailed, dated, attributed prompt log**. Reconstruct the log from actual records and team recollections, mark gaps honestly, and start logging immediately. Do not invent prompts or attribute work to someone without evidence.
+- The notebook, report, and slide PDFs exist. Saved checks report a successful execution and a nine-page report body, but the latest review did not independently rerun the notebook or verify every source. Human review, team understanding, and final submission remain the team's responsibility.
 
-- [ ] Compare the official assignment outline and grading rubric with the proposal, notebook, report, and slides. The repository contains the proposal and a summary of requirements, but the first review did not locate a separate official rubric.
-- [ ] Confirm whether the conditional portfolio illustration is an acceptable substitute for the proposed outcome-weighted scenarios. If not, agree on a feasible revision with the instructor or team.
-- [ ] Confirm the team roster, submission rules, page and slide limits, deadlines, and required disclosures against the course materials.
-- [ ] Agree on the main conclusion: the results are exploratory and inconclusive about a reliable incremental forecasting advantage.
+## 1. First: protect course materials and verify permissions
 
-### 2. Review data, timing, and the notebook
+- [ ] Determine whether the GitHub repository is public or private and who can access it. Inspect tracked files and prior commits, not just the current working tree.
+- [ ] Identify the origin of `Example notebooks/ps1_key.ipynb`, `Suggested Readings/`, the proposal, and any other course-provided files. Do not assume that a paper or file may be publicly redistributed simply because it can be accessed online. Check independent data licenses, attribution, and redistribution rights, including derived data where applicable.
+- [ ] If a Brightspace file or other restricted material has been made public, stop further public sharing of the affected content, contact the instructor or course staff, and work out the appropriate removal or repository-privacy steps. Deleting a current file alone may not remove it from Git history. Do not rewrite shared history without coordinating with the team.
+- [ ] For future AI questions, do not upload or paste course materials, instructor slides, or course data into a third-party tool. Ask a narrow question using an original, sanitized example or your own description, subject to the instructor's instructions. Discuss any uncertainty with course staff.
+- [ ] Confirm that the own topic and team were approved. If not, resolve that with the instructor; the outline requires approval and a one-page proposal for an own topic.
 
-- [ ] Have a team member independently trace the source files, election-market definitions, observation timestamps, and provider publication and revision limitations. Do not assume an API observation timestamp proves the underlying trade was fresh.
-- [ ] Review the NYSE calendar, missing-session handling, split boundaries, feature construction, training-only scaling, and matching test dates. Verify that the test is described as **within the 2026 cycle**, not as a new-election test.
-- [ ] Review the selected penalties: each Ridge pipeline tunes its own penalty. Describe the primary result as a comparison of tuned pipelines, not a causal or perfectly isolated effect of adding features.
-- [ ] Check that persistence, absolute MAE differences, sample sizes, the uncertainty interval, and mixed secondary results appear wherever the 5.51% comparison is highlighted.
-- [ ] If useful, add a clearly labeled same-penalty Ridge diagnostic and examine whether individual dates drive the result. These are exploratory checks; do not replace the primary result or use the final test to select a new model.
-- [ ] Review the block interval's assumptions and limitations. Daily observations are dependent, and a short within-cycle interval cannot demonstrate reliability across elections.
-- [ ] Independently run the notebook from a fresh kernel using the intended submission files and environment. Record any failures, missing dependencies, or differences from saved outputs. Keep the final disclosure accurate.
+## 2. Assign responsibility and build the prompt log
 
-### 3. Select and collect competitive Senate markets
+- [ ] Assign owners for source verification, notebook and modeling, portfolio, report, slides, prompt log, peer evaluations, and submissions. Each person still reviews the whole project and practices explaining it.
+- [ ] Create one shared team prompt log and begin recording prompts as they are used. For each prompt whose answer shaped code, a choice, or text, record **date, person, tool, exact prompt, and one line stating whether and how the answer was used, changed, or dropped**. Routine questions whose answers did not materially shape the work do not need entries.
+- [ ] Recover previous material prompts from available conversation records, team notes, and Codex sessions under `~/.codex/sessions` or `codex resume`, as appropriate. Whole-chat links may supplement exact entries but do not replace them. If records are unavailable, clearly identify the gap rather than fabricate a history.
+- [ ] Before submission, place the team log in the notebook's **last cell**, alongside disclosure of each AI tool and other source, what it was used for, and which portions of the work came from it. Confirm the attribution reflects actual use. Protect personal or sensitive information when choosing where the working log is stored.
+- [ ] Review whether past AI use complied with the instructor's rules. Do not hide uncertainties; seek course guidance if necessary. The team's job now is to understand, check, and take responsibility for the work.
+
+Prompt-log format:
+
+| Date | Person | Tool or source | Exact prompt | What the team did with the answer |
+|---|---|---|---|---|
+| YYYY-MM-DD | Actual name | Actual tool | Exact wording copied from the record | Used, changed, or dropped; explain briefly |
+
+This is a template, not a reconstructed entry. Log a prompt when it is used and its answer materially shapes the work.
+
+## 3. Settle the question and explain what ML teaches
+
+- [ ] Write a short, team-owned answer to: What decision are we informing? Why is next-day IV change relevant? What would justify using the added information over persistence?
+- [ ] Explain persistence: tomorrow's IV forecast equals today's IV, so predicted change is zero. It is a credible low-complexity reference for a persistent series and is available without election features. Also explain why market-only Ridge is the comparison for incremental election information.
+- [ ] Explain what the models can add in principle: combine market variables and election prices, shrink correlated inputs, and produce a forecast that changes with observed conditions. Then answer what they actually show here: the tuned Ridge comparison improves over market-only Ridge but barely over persistence; Lasso's paired predictions are identical; and the tree comparison does not show a clear practical improvement. Do not promise insight the models did not establish.
+- [ ] Inspect the existing coefficient and date-error outputs to explain one or two defensible patterns. Check how scaling and regularization affect coefficient magnitudes; correlated outcome prices make individual coefficients unstable and difficult to interpret. Avoid causality, feature-importance rankings, or economic stories unsupported by the evidence.
+- [ ] Choose a real surprise and explain why it matters. Candidates already in the draft are persistence nearly matching the richer model and recovering fixed-contract history from less-filtered 2022/2024 data. Use the one the team actually finds informative, and connect it to a decision or lesson.
+- [ ] Use sample limitations as an explanation of **what cannot be inferred**, not as the whole explanation of results. Consider persistence, noisy election measures, benchmark strength, model shrinkage, changing market definitions, and economic reasons an effect may be weak. Distinguish possible explanations from demonstrated findings.
+
+## 4. Verify the design and results without reusing the test for selection
+
+- [ ] Independently trace source provenance, definitions, timing, missingness, selection, and who or what is absent from the data. Verify claims about prior work, including what the cited paper actually studied and how the team's question differs. Check publication-time and historical-revision limitations.
+- [ ] Recheck NYSE-session alignment, missing-session handling, lags, target boundaries, common eligible dates, training-only preprocessing, validation tuning, and the frozen test. Confirm that target dates and features were available under the stated cutoff; acknowledge where that cannot be verified.
+- [ ] Recalculate the results from saved test predictions, including MAE, RMSE, sample counts, the 5.51% paired Ridge difference, and the 0.25% difference from persistence. Review all model results, not just favorable ones.
+- [ ] Assess the block-resampling method, including its treatment of excluded dates, and report its result as a short-series descriptive uncertainty diagnostic. The interval crossing zero does not establish no effect. Thirty-seven correlated dates are not 37 independent elections; adding more dates in the same cycle does not by itself solve cross-election generalization.
+- [ ] If genuinely useful, inspect whether results depend on a few dates or on penalty choices. Label any checks designed after seeing the test **exploratory**. A same-penalty check answers a different, narrower question; do not substitute it for the primary result or select a new model on the same test. Additional tuning or redesign requires a truly new untouched test for a fresh confirmatory claim, if such data are available.
+- [ ] Have a team member run the submitted notebook top to bottom from a fresh kernel in a clean environment. Confirm inputs and dependencies will be available to the grader, document commands and discrepancies, and verify the disclosure is the last cell. Notebook execution regenerates outputs: check which files will change before running it.
+
+## Competitive Senate race extension
+
+### Competitive Senate market data
 
 - [ ] Select competitive general-election Senate races separately for 2024 and 2026 using archived race ratings or forecasts published before the applicable modeling period. Record the source, publication date, selection rule, state list, and exclusions; do not select races using eventual outcomes or final-test performance.
 - [ ] Identify each matching Polymarket general-election contract and verify state, candidate, party, token, resolution rules, and available dates. Exclude primaries and unverified party mappings; keep independent or ambiguous races separate rather than forcing a party label.
@@ -41,7 +78,7 @@ The proposal contemplated outcome-specific, Polymarket-weighted election scenari
 
 **Deliverable:** documented state-market files and a coverage decision before modeling. No state-level collection or validation is implied by this checklist.
 
-### 4. Add a state-level exploratory comparison
+### State-level exploratory comparison
 
 - [ ] Keep the original IV30 target, chronological split boundaries, persistence benchmark, existing models, saved results and conclusion intact. The 2026 test has already been reviewed, so label the added comparison exploratory, not an independent new final test.
 - [ ] For each day, construct the average Democratic-price level and average absolute trading-day price change across the preselected races. Retain the count of contributing races; require at least two valid races and leave incomplete aggregates missing instead of filling with zero. If fewer than two reliable races are available for an election, omit that year's expanded comparison and report the gap.
@@ -52,7 +89,16 @@ The proposal contemplated outcome-specific, Polymarket-weighted election scenari
 
 **Deliverable:** clearly labeled exploratory results and a data-quality summary, or a documented explanation if coverage is insufficient.
 
-### 5. Improve the portfolio explanation
+
+## 5. Resolve and explain the portfolio scope
+
+- [ ] Compare the approved proposal with the current portfolio section and determine whether outcome-weighted scenarios are required. If needed, ask the instructor whether the defensible conditional illustration is acceptable; do not represent approval as already granted.
+- [ ] State the scope change plainly: the current application uses model-implied volatility and the realized next-day SPY price to illustrate theoretical fixed-position values. It does not estimate outcome-specific shocks or validated probability-weighted gains and losses.
+- [ ] Explain the fixed positions, price observations, and assumptions. The 2026 observed-price gate remains closed unless comparable, independently observed fixed-contract prices are obtained and checked. Do not call a theoretical reference an observed option price or a trading profit.
+- [ ] Explain that common IV30 is an imperfect proxy for aging call and put contracts; Black–Scholes, dividend yield, rate, European exercise, transaction costs, and price timing are consequential assumptions. Keep the separate hypothetical short assignment example distinct from the long straddle.
+- [ ] If the team develops an additional scenario exercise, identify assumptions and sensitivity clearly. Do not invent historical outcome-conditioned returns or call raw market prices calibrated probabilities without support.
+
+### Additional portfolio checks
 
 - [ ] Explain why the scope changed from outcome-weighted scenarios to conditional theoretical values and identify any course requirement that remains unmet.
 - [ ] Independently verify and investigate the saved 2024 observed-versus-theoretical portfolio pricing gap, including contract maturity, IV30 versus contract IV, dividend assumptions, quote timing, and calculation accuracy. Do not attribute the gap to any one cause before testing.
@@ -60,34 +106,53 @@ The proposal contemplated outcome-specific, Polymarket-weighted election scenari
 - [ ] Keep the 2026 observed-price gate closed unless comparable independent fixed-contract quotes are actually obtained and checked. Do not report theoretical reference errors as observed option-price errors or trading profit.
 - [ ] Explain the limits of applying IV30 to aging fixed contracts, as well as the Black–Scholes, dividend, interest-rate, and exercise assumptions. Keep the short-assignment example separate from the long-straddle position.
 
-### 6. Revise the report and presentation
 
-- [ ] Lead with the research question, practical decision, benchmark, and restrained result. Put the persistence comparison and uncertainty alongside the Ridge comparison.
-- [ ] Make the proposal deviation and the limited independent election evidence visible in the report's main narrative.
-- [ ] Reduce unnecessary technical detail where it interferes with the story, while preserving enough information to explain the design and limitations. Check the official page and formatting limits.
-- [ ] Simplify dense slides and make sure table labels and figure text are readable in a classroom. Explain the main finding before showing all model results.
-- [ ] Prepare a nine-minute talk and practice answers about sample size, dependence, tuning, persistence, point-in-time data, and the conditional portfolio calculation.
-- [ ] Verify citations, source terms, team names, AI disclosure, and peer-evaluation requirements. Submit only after the team has reviewed the final artifacts.
+## 6. Revise the notebook, report, and slides
 
-## Ready-to-use prompts for Codex
+### Notebook
 
-Use these prompts separately so the team can review each change. Supply the official rubric or instructor feedback when available. Before any edit, ask Codex to inspect the relevant source and generated files and identify which artifacts must be regenerated. Review its changes and run the relevant checks before committing.
+- [ ] Make the research question, timing, comparison, modeling choices, outputs, and interpretation understandable to a classmate without depending on external script comments. Check that the authoring script and generated notebook agree.
+- [ ] Explain the economic meaning of MAE in volatility points and why the 5.51% and 0.25% comparisons answer different questions. Show mixed results and caveats near the headline result.
+- [ ] Add concise, evidence-bounded interpretation of what the models did and did not teach, including the benchmark's strength and limitations of coefficients. Remove unnecessary complexity that the team cannot explain.
+- [ ] Verify the source list, prompt log, and AI disclosure in the last cell. Preserve accurate attribution and a reproducible run.
 
-### Audit against the official requirements
+### Report
 
-> Read the official project outline and grading rubric in this repository, along with the proposal, notebook, report, and slides. Produce a requirement-by-requirement assessment with evidence and identify missing or uncertain requirements. Pay particular attention to the change from outcome-weighted election scenarios to conditional portfolio valuations. Do not modify files. If the official outline or rubric is missing, say so and assess only the documents actually available.
+Organize around the instructor's five questions, not a tour of algorithms:
 
-### Independently verify the notebook
+1. **Question and decision:** explain the question, reasonable benchmark, and what ML can learn beyond it.
+2. **Data:** sources, coverage, missing observations, differences across years, and relevant prior work.
+3. **Choices:** timing, features, chronological splits, tuning, missingness, evaluation, and portfolio assumptions; explain why they matter.
+4. **Surprise:** present a real result that challenged an expectation and the lesson learned.
+5. **Limits:** address dependence, few cycles, within-2026 testing, uncertainty, source timing, the portfolio scope, and claims the evidence cannot support.
 
-> Review and independently execute `Final_Project.ipynb` from a fresh kernel using the documented environment and local inputs. Verify calendar alignment, no leakage across chronological splits, training-only preprocessing, common test dates, reported metrics, portfolio calculations, and the final disclosure. Report failures and reproducibility limitations first. Do not change the research specification or overwrite source data; explain any files execution will regenerate before running it.
+- [ ] Keep the report at most **10 pages**, 12-point font, standard margins; references do not count and an optional focused appendix may add at most five pages. Check the generated PDF visually, including references and figure readability.
+- [ ] Explain that a near-tie with a strong benchmark is meaningful and present conclusions in proportion to the evidence. Check all report numbers against the final notebook.
 
-### Improve the notebook's explanation
+### Presentation and oral exam
 
-> Improve the Markdown explanations in `Final_Project.ipynb` and its authoring script so a classmate can follow the question, forecast timing, benchmark, chronological splits, results, and limitations. Keep all primary model definitions, split dates, data, and reported findings unchanged. Explain that the 2026 test is within-cycle, that the tuned Ridge pipelines can have different penalties, and that an interval containing zero does not prove no effect. Regenerate the notebook as appropriate and verify that it runs.
+- [ ] Create a nine-minute narrative: question and decision; data and timing; benchmark and choices; what the models reveal; main results and uncertainty; portfolio illustration; surprise and limits. Simplify dense tables and make sources and labels readable from a classroom.
+- [ ] Ensure each team member can explain every part, including why the test is fair, why persistence is reasonable, what the model learned, what the bootstrap does, what the penalty difference means, and why conditional valuations are not trading results.
+- [ ] Rehearse together **out loud and timed more than once**. Practice approximately 11 minutes of questions and make sure answers reflect each person's own understanding.
+- [ ] Check editable slides and the final PDF for numerical consistency, legibility, and rendering issues.
 
-### Add optional, clearly exploratory diagnostics
+## 7. Submission checklist
 
-> Inspect the current Ridge evaluation and propose a small number of meaningful diagnostics for whether the paired result is sensitive to penalty choice or individual test dates. If feasible, implement a same-penalty comparison and a date-level influence summary as clearly labeled exploratory analyses. Preserve the existing primary specification, selected settings, test results, and conclusions; do not select a new winner on the final test. Explain what each diagnostic can and cannot establish and verify the calculations.
+- [ ] Confirm the actual roster and approved topic; agree on one responsible submitter and backup for each deliverable.
+- [ ] Report PDF: at most 10 body pages, 12-point font, standard margins; references excluded, appendix at most five focused pages. Submit with **one Jupyter notebook** and peer evaluations by **Saturday, December 5, 2026, 11:59 p.m. EST** on Brightspace.
+- [ ] Notebook: clean-kernel top-to-bottom run; final cell includes sources, AI disclosure, and the team prompt log. Confirm any required supporting files are available under course rules.
+- [ ] Peer evaluation: each person evaluates teammates' contributions. Complete it privately and accurately; do not invent assessments.
+- [ ] Slides: one PDF due **Monday, December 7, 2026, 8:00 a.m. EST** on Brightspace regardless of presentation day.
+- [ ] Presentation and oral exam: assigned December 7 or 9; everyone attends both days. Confirm the assignment and the use of the classroom computer.
+- [ ] Verify each submission was received. The outline says final-project work is not accepted late.
+
+## Narrow prompts for Codex
+
+The instructor asks for specific questions, one at a time. These prompts are starting points: use them one at a time, adapt them to the team's actual question, and log the **exact prompt actually used** if its answer materially shapes code, a choice, or text. Do not upload or paste course materials, instructor slides, or course data into a third-party AI tool. When asking about code or concepts, use a sanitized example or your own description where necessary. A team member should review and understand every answer before using it.
+
+### Understanding the benchmark
+
+> In a next-day volatility-change forecasting problem, explain why predicting zero change can be a reasonable benchmark. Give two reasons it could be difficult to beat and one limitation of the benchmark.
 
 ### Audit and collect competitive Senate markets
 
@@ -101,25 +166,52 @@ Use these prompts separately so the team can review each change. Supply the offi
 
 > Independently review the fixed-contract 2024 observed and theoretical portfolio values and verify their calculations. Investigate maturity mismatch, contract-specific versus IV30 volatility, quote timing, dividend assumptions and other documented pricing limitations. Report the findings as descriptive; do not invent observed 2026 quotes or treat theoretical values as realized trading profits. Preserve existing primary results.
 
-### Review uncertainty and sample limitations
 
-> Review the existing five-session block-resampling code and interpretation. Check how gaps, block construction, and resampling are handled, and explain the limits of inference with 37 dependent test observations from one election cycle. Suggest or implement only justified, clearly labeled sensitivity checks, without claiming cross-election significance or presenting exploratory results as preregistered. Preserve the original primary analysis.
+### Interpreting the tuned Ridge comparison
 
-### Clarify the portfolio application
+> Two Ridge pipelines use the same test dates but choose different penalties on earlier validation data. What does their out-of-sample error comparison measure, and why does it not isolate a causal effect of the additional features?
 
-> Review the proposal's portfolio scenarios against the actual notebook and report. Improve the explanation of why the project uses conditional theoretical valuations instead of outcome-weighted scenarios, and distinguish forecast IV, realized next-day SPY, theoretical reference values, and independently observed option prices. Preserve the closed 2026 observed-price gate unless independently verified comparable quotes are available. Do not invent scenario probabilities, option prices, or trading profits.
+### Understanding a coefficient
 
-### Revise the report
+> Explain how to interpret a Ridge coefficient when the predictor was standardized, and how regularization and correlated predictors limit comparisons of coefficient magnitudes. Use a small made-up example.
 
-> Revise the final project report for clarity and concision using the notebook and saved results as the source of truth. Lead with the question, persistence benchmark, main findings, and uncertainty; explain the limited number of election cycles and the portfolio scope change. Retain the methods, sources, disclosure, and material limitations. Follow the verified course page and formatting rules, regenerate the PDF using the existing workflow, and check the rendered pages and numerical consistency.
+### Reviewing time splits
 
-### Improve the presentation and speaking notes
+> Explain how to prevent a next-session target from crossing chronological training, validation, and test boundaries. Use a small fabricated example with a missing trading day.
 
-> Review the slide deck, slide PDF, and speaking notes against the final notebook and report. Improve the nine-minute story, readability, and explanation of persistence, the uncertainty interval, within-cycle testing, and the conditional portfolio illustration. Keep the claims and numbers consistent with verified outputs. Preserve an editable presentation and regenerate the slide PDF using the repository's supported workflow. Inspect rendered slides for clipping and readability, and report any tools or checks that were unavailable.
+### Evaluating uncertainty
 
-### Final consistency and submission review
+> Explain what a moving-block bootstrap of paired forecast-error differences is trying to preserve, and what an interval from a short, single-event test cannot establish. Use invented numbers.
 
-> Perform a read-only final review of the notebook, report, slide deck, slide PDF, and recorded submission requirements. Check numerical consistency, sample sizes, citations, disclosure, roster placeholders, reproducibility, and whether any claim exceeds the evidence. List concrete issues by priority and identify requirements that cannot be verified from the available course materials. Do not submit, publish, or change files.
+### Examining date-level influence
+
+> Given a table of dates and paired absolute forecast errors, show how to calculate the contribution of each date to the average error difference. Explain why inspecting the held-out test cannot be used to select a new primary model and still call that test untouched.
+
+### Clarifying the portfolio calculation
+
+> Explain the distinction between an advance option-value forecast and a theoretical valuation that uses the realized next-day underlying price. List the assumptions needed to interpret each, using a hypothetical example.
+
+### Checking a single implementation detail
+
+> Explain this short, sanitized code snippet line by line and identify whether scaling is fit only on training data. [Insert only the minimum code needed, after checking the instructor's AI and data restrictions.]
+
+### Strengthening the report's argument
+
+> Given these independently written bullet points and verified summary numbers, suggest a concise explanation of what a model adds beyond a persistence benchmark and what remains uncertain. Do not invent findings or sources. [Insert the team's own summary, not course materials.]
+
+### Practicing the oral exam
+
+> Ask me one oral-exam question at a time about chronological forecast evaluation, benchmark choice, model interpretation, or conditional valuation. After I answer, identify any reasoning gaps and let me try again. Use a fictional example.
+
+### Final consistency check
+
+> Using only the independently verified summary numbers I provide, suggest a checklist for checking that a notebook, report, and slides use consistent sample counts, units, benchmark comparisons, and limitations. Do not infer missing results. [Provide a sanitized summary.]
+
+## Before committing changes
+
+- [ ] Inspect `git status` and `git diff`; stage only intended files and exclude unrelated files such as `.DS_Store`.
+- [ ] Check source and course-material sharing restrictions before making any repository public or pushing restricted files. Confirm the prompt log contains no information the team should not share.
+- [ ] Have another team member review substantive changes and confirm that the generated artifacts match the final notebook and that every material AI prompt is recorded.
 
 ## Team decisions still needed
 
