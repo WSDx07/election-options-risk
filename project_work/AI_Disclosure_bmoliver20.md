@@ -8,8 +8,8 @@ I used ChatGPT to investigate the availability of historical 2022 election-marke
 
 | Date | Person | Tool | Exact prompt | Use or outcome |
 | --- | --- | --- | --- | --- |
-| 2026-12-01 | bmoliver20 | ChatGPT | where can we get this - **2022 election data:** We still need comparable Polymarket and SPY options data. | Researched historical 2022 election data, including the `tanaerao/polymarket-midterms` repository. The team subsequently used 18 provisional 2022 observations in a separate training sensitivity analysis, not the primary model. The historical source's timestamp timezone and some outcome construction remain unverified. |
-| 2026-12-01 | bmoliver20 | ChatGPT | can we count 2022 as end of day and the rest as that since timezone is an issue | Considered whether standardizing observation times could improve comparability and reduce timing concerns. The team did not adopt end-of-day Polymarket observations across all years: 2024 and 2026 use noon New York time; the 2022 noon construction remains provisional because its source timezone is undocumented. |
+| 2026-12-01 | Brody Oliver | ChatGPT | where can we get this - **2022 election data:** We still need comparable Polymarket and SPY options data. | Researched historical 2022 election data, including the `tanaerao/polymarket-midterms` repository. The team subsequently used 18 provisional 2022 observations in a separate training sensitivity analysis, not the primary model. The historical source's timestamp timezone and some outcome construction remain unverified. |
+| 2026-12-01 | Brody Oliver | ChatGPT | can we count 2022 as end of day and the rest as that since timezone is an issue | Considered whether standardizing observation times could improve comparability and reduce timing concerns. The team did not adopt end-of-day Polymarket observations across all years: 2024 and 2026 use noon New York time; the 2022 noon construction remains provisional because its source timezone is undocumented. |
 
 ## Source referenced
 
