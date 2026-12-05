@@ -27,7 +27,6 @@ The AI-assisted work therefore contributed to the data preparation and auditing 
 | SpyForecast | End-of-day SPY IV30 and historical-volatility data joined by date; verify attribution, noncommercial and share-alike terms. |
 | FRED DGS1MO | One-month Treasury yield proxy for preliminary option-IV calculations. |
 
-The descriptions above summarize collective use. The team should verify the source inventory, terms, and final use before submission.
 
 ## Team prompt log
 
